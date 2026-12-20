@@ -102,7 +102,7 @@ export function CareersPage() {
           <h3>Ground rules</h3>
           <ul>
             <li><Icon name="shieldcheck" size={16} />Everything here is fictional lab data. No real systems, customers or malware are involved.</li>
-            <li><Icon name="shieldcheck" size={16} />Do not test, scan or attack V Pilot systems to find answers. Suspected vulnerabilities go through <Link to="/security-disclosure">Security Disclosure</Link>.</li>
+            <li><Icon name="shieldcheck" size={16} />Do not test, scan or attack V Pilot systems to find answers. Suspected vulnerabilities go through <Link to="/security-policy#vulnerability-reporting">the Security Policy</Link>.</li>
             <li><Icon name="shieldcheck" size={16} />Use any tools you like. We care about your reasoning, so keep notes for your write-up.</li>
           </ul>
           <div className="challenge__cta"><Btn to={contactTo("Careers: Internship application")} variant="cyan">Apply with your answers and write-up</Btn></div>

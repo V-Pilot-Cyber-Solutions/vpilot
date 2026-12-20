@@ -1,4 +1,4 @@
-/* PAGE: Privacy, Terms, Cookies, Security Disclosure, Accessibility
+/* PAGE: Privacy, Terms, Cookies, Security Policy, Accessibility
    Styles: styles/legal.css
    Content: data/legal.jsx; lib/config.js (CONSENT_MANAGER) */
 import "../styles/legal.css";
@@ -9,7 +9,6 @@ import { LEGAL_CONTACTS, LEGAL_DATE, LEGAL_DOCS } from "../data/legal";
 import { LEGAL_LINKS } from "../data/navigation";
 import { useParallax } from "../hooks/index";
 import { Link, useRouter } from "../lib/router";
-import { Home } from "./HomePage";
 
 function LegalHero({ title, intro, children }) {
   const bg = useRef(null);
@@ -35,11 +34,11 @@ export function LegalPage({ doc }) {
   }, [doc]);
   return (
     <div className="vpl-page">
-      <LegalHero title={doc.title} intro={doc.intro}><div className="vpl-meta"><span><b>Effective date:</b> {LEGAL_DATE}</span><i /><span><b>Last reviewed:</b> {LEGAL_DATE}</span><i /><span><b>Policy owner:</b> {doc.owner}</span></div></LegalHero>
+      <LegalHero title={doc.title} intro={doc.intro}><div className="vpl-meta"><span><b>Effective date:</b> {doc.date || LEGAL_DATE}</span><i /><span><b>Last reviewed:</b> {doc.date || LEGAL_DATE}</span><i /><span><b>Policy owner:</b> {doc.owner}</span></div></LegalHero>
       <div className="wrap vpl-layout">
         <aside className="vpl-toc" aria-label="On this page"><strong>On this page</strong>{doc.sections.map((s) => (<Link key={s.id} to={`${path}#${s.id}`} className={active === s.id ? "is-active" : ""} aria-current={active === s.id ? "location" : undefined}>{s.title}</Link>))}</aside>
         <article className="vpl-content">{doc.sections.map((s) => (<section key={s.id} id={s.id} className="vpl-section reveal"><h2>{s.title}</h2>{s.content}</section>))}</article>
-        <aside className="vpl-rail"><div><strong>Policy owner</strong><p>{doc.owner}</p></div><button type="button" onClick={() => window.print()}><Icon name="printer" size={16} /> Print page</button><a href={`mailto:${LEGAL_CONTACTS[0][1]}`}><Icon name="mail" size={16} /> Contact policy team</a>
+        <aside className="vpl-rail"><div><strong>Policy owner</strong><p>{doc.owner}</p></div><button type="button" onClick={() => window.print()}><Icon name="printer" size={16} /> Print page</button><a href={`mailto:${doc.contact || LEGAL_CONTACTS[0][1]}`}><Icon name="mail" size={16} /> Contact policy team</a>
           {doc.sources && doc.sources.length > 0 && (<div className="vpl-sources"><strong>Official references</strong>{doc.sources.map(([label, url]) => (<a key={url} href={url} target="_blank" rel="noopener noreferrer">{label}<Icon name="external" size={12} /></a>))}</div>)}
           <div className="vpl-related"><strong>Other policies</strong>{LEGAL_LINKS.filter(([, to]) => to !== path).map(([l, to]) => (<Link key={to} to={to}>{l}</Link>))}</div></aside>
       </div>
@@ -49,7 +48,7 @@ export function LegalPage({ doc }) {
 }
 export function LegalIndex() {
   return (
-    <div className="vpl-page"><LegalHero title="Policies and legal" intro="Privacy, terms, cookies, security disclosure and accessibility information for vpilot.org." />
+    <div className="vpl-page"><LegalHero title="Policies and legal" intro="Privacy, terms, cookies, security policy and accessibility information for vpilot.org." />
       <div className="wrap vpl-index"><ul className="sol sol--three">{LEGAL_LINKS.map(([l, to], i) => { const key = to.replace("/", ""); return (<li key={to} className="sol__card reveal" style={{ "--i": i % 3 }}><Tile icon={["lock", "clipboard", "sliders", "shieldcheck", "eye"][i]} /><h3>{l}</h3><p>{LEGAL_DOCS[key].intro}</p><Link className="textlink" to={to}>Read {l.toLowerCase()} <Icon name="arrow" size={15} /></Link></li>); })}</ul></div>
       <TrustPanel /></div>
   );

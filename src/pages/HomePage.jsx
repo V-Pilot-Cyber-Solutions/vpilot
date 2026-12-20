@@ -1,3 +1,5 @@
+import { PortfolioBlueprint } from "../components/Blueprints";
+import { ArchitectureExplorer } from "../components/ArchitectureExplorer";
 /* PAGE: Home (/)
    Styles: styles/home.css
    Content: data/home.js (BUY_PATHS, HOME_CATEGORIES, lanes, flow), data/services.js */
@@ -7,10 +9,16 @@ import { CtaBand } from "../components/CtaBand";
 import { Icon } from "../components/Icon";
 import { AdoptionJourney } from "../components/StepRail";
 import { Btn, Eyebrow, SectionHead } from "../components/atoms";
-import { Emblem, Emblem3D, Tile } from "../components/brand";
+import { Emblem, Emblem3D, EmblemStack, FiveDMark, ProductLogo, Tile } from "../components/brand";
+import { PortfolioArchitecture, SaasAccess } from "../components/FiveD";
+import { FIVE_D_SHORT } from "../data/frameworks";
+import { productBy } from "../data/portfolio";
 import { IntakeFlow, Ladder } from "../components/platform";
+import { LogoWall, PortfolioCards } from "../components/Portfolio";
+import { StepRail } from "../components/StepRail";
 import { WHY_REASONS } from "../data/company";
-import { BUY_PATHS, CYCLE, FLOW, FLOW_BRANCH, FLOW_DELAYS, FRAMEWORK_RAIL, GAP_PROOF, HANDOFFS, HOME_CATEGORIES, HOME_TOOL_STEPS, LANES, LANE_DELAYS, LANE_STEPS, VALUES } from "../data/home";
+import { PORTFOLIO_PROMISE, RISK_LOOP } from "../data/portfolio";
+import { BUY_PATHS, CYCLE, FLOW, FLOW_BRANCH, FLOW_DELAYS, FRAMEWORK_RAIL, GAP_LEDGER, GAP_PROOF, HANDOFFS, HOME_CATEGORIES, HOME_TOOL_STEPS, LANES, LANE_DELAYS, LANE_STEPS } from "../data/home";
 import { bySlug } from "../data/services";
 import { useInView, useParallax, useSequence, useTabVisible } from "../hooks/index";
 import { COMPARE_TO } from "../lib/config";
@@ -34,8 +42,9 @@ export function Hero({ reduced }) {
           <p className="hero__kicker">Your cybersecurity operating partner</p>
           <h1 id="hero-title"><span className="hero__line">We Pilot Your</span><span className="hero__line hero__line--accent">Security Operations.</span></h1>
           <p className="hero__tagline">Delegate the work. Keep control of the decisions.</p>
-          <p className="hero__sub">We connects IT support, technical cyber operations, executive governance and recovery through one accountable operating model. Our specialists run the responsibilities you delegate, and show what was resolved, what remains exposed and who needs to act. Your leadership retains material approvals and formal risk acceptance.</p>
-          <div className="hero__cta"><Btn to={contactTo("Executive briefing")} variant="cyan">Book an Executive Briefing</Btn><Btn to="/#paths" variant="ghost">Find Your Starting Point</Btn></div>
+          <p className="hero__sub">V Pilot connects organisational risk governance with accountable technical operations across four independently selectable products. Our specialists run the responsibilities you delegate and show what was resolved, what remains exposed and who needs to act. Your leadership keeps policy approval, material production authorisation, formal risk acceptance and release decisions.</p>
+          <div className="hero__cta"><Btn to={contactTo("Executive briefing")} variant="cyan">Book an Executive Briefing</Btn><Btn to="/#portfolio" variant="ghost">Explore the Four Products</Btn></div>
+          <div className="hero__wall"><p>{PORTFOLIO_PROMISE}</p><LogoWall /></div>
         </div>
         <div className="hero__art">
           <Emblem3D kind="vpilot" size={270} label="V Pilot emblem" />
@@ -45,29 +54,45 @@ export function Hero({ reduced }) {
     </section>
   );
 }
-/* HOME · Choose where to start */
-/* HOME · Where to start (three paths + a short PUDICA entry) */
-function BuyPaths() {
+/* HOME · The four products (portfolio) */
+function Portfolio() {
   return (
-    <section id="paths" className="band band--cloud" aria-labelledby="paths-title">
+    <section id="portfolio" className="band" aria-labelledby="paths-title">
+      <span id="paths" className="anchor" aria-hidden="true" />
       <div className="wrap">
-        <SectionHead eyebrow="Where to start" title="What do you need to secure, and who should run the work?" id="paths-title" lead="Pick the closest starting point. Each one separates where your workloads run, where validation happens and who operates the workflows." />
-        <ul className="bpaths">
-          {BUY_PATHS.map((p, k) => (
-            <li key={p.key} className={`bpath bpath--${p.key} tilt reveal`} data-tilt="5" style={{ "--i": k }}>
-              <span className="bpath__n">{String(k + 1).padStart(2, "0")}</span>
-              <Tile icon={p.icon} />
-              <p className="bpath__tag">{p.tag}</p>
-              <h3>{p.title}</h3>
-              <p className="bpath__copy">{p.copy}</p>
-              <p className="bpath__buy"><b>What you are buying</b>{p.buys}</p>
-              <ul className="chips">{p.chips.map((c) => (<li key={c}>{c}</li>))}</ul>
-              <Btn to={p.cta[1]} size="sm">{p.cta[0]}</Btn>
-            </li>
-          ))}
-        </ul>
-        <p className="note reveal">These are starting points, not mutually exclusive packages. NativeTrust Endpoint can be commissioned on its own or alongside PUDICA Autonomy.</p>
-        <p className="inline-links reveal"><Link to={COMPARE_TO}>Compare Operating Models <Icon name="arrow" size={16} /></Link></p>
+        <SectionHead eyebrow="Four products, one accountable partner" title="Govern risk. Operate infrastructure. Run workspaces. Assure applications." id="paths-title" lead="Each product is a peer under the V Pilot masterbrand with its own licence or service entitlement. Buy the one that fits your first priority. Operate it yourself, co-manage it with V Pilot or delegate defined work fully. Connecting products is optional and authorised, never a bundle." />
+        <PortfolioCards paths={BUY_PATHS} />
+        <p className="note reveal"><b>No mandatory bundle.</b> Shared records preserve tenant isolation, original record ownership and scoped permissions. Product narratives describe the approved target portfolio; individual capabilities are confirmed as available, pilot or planned during scoping.</p>
+        <p className="inline-links reveal"><Link to="/products">See the full portfolio <Icon name="arrow" size={16} /></Link><Link to={COMPARE_TO}>Compare operating models <Icon name="arrow" size={16} /></Link></p>
+      </div>
+    </section>
+  );
+}
+/* HOME · Four-product architecture on the 5D operating approach, plus SaaS access */
+function ArchitectureHome() {
+  return (
+    <section id="architecture" className="band band--navy" aria-labelledby="arch-title" data-tone="cyan">
+      <div className="wrap">
+        <div className="archhead">
+          <SectionHead eyebrow="One architecture · four products · five dimensions" title="Governance above. Operations below. Your leadership in control." id="arch-title" lead="5Pilot Governance sets business-level risk criteria and owns risk decisions. PUDICA Autonomy, NPDI and ProdSecApps operate infrastructure, workspaces and applications, and return verified evidence. Together they cover the five essentials of 5-Dimensional Security Operations, while each product stays independently purchasable." />
+          <Link to="/resources/frameworks" className="archhead__mark reveal" aria-label="Explore 5-Dimensional Security Operations"><FiveDMark size={150} labels /><span>{FIVE_D_SHORT}</span></Link>
+        </div>
+        <PortfolioArchitecture />
+        <SaasAccess />
+        <p className="inline-links reveal"><Link to="/resources/frameworks">Explore 5-Dimensional Security Operations <Icon name="arrow" size={16} /></Link><Link to="/products">See the full portfolio <Icon name="arrow" size={16} /></Link></p>
+      </div>
+    </section>
+  );
+}
+/* HOME · Integrated risk loop */
+function RiskLoopHome() {
+  const fp = productBy("5pilot");
+  return (
+    <section id="risk-loop" className="band band--navy" aria-labelledby="rl-home-title">
+      <div className="wrap">
+        <SectionHead eyebrow="Integrated risk loop" title="Technical signals become governed decisions, and decisions become verified work." id="rl-home-title" lead="Operational signals from PUDICA, NPDI or ProdSecApps are assessed against your organisation's risk profile in 5Pilot, then linked to a risk record or closed with a documented reason. 5Pilot owns the business decision; the operating product carries it out and returns the evidence." />
+        <StepRail items={RISK_LOOP} dark gateLabel="Owner decision" />
+        <div className="rlhome reveal"><ProductLogo product={fp} size={34} /><p>Governance owns the decision. Operations own the execution. <b>Each product remains independently purchasable.</b></p><Link className="textlink" to="/5pilot-governance#risk-loop">How 5Pilot governs the loop <Icon name="arrow" size={15} /></Link></div>
       </div>
     </section>
   );
@@ -79,22 +104,22 @@ function CycleLine() {
     <div id="cycle" className="cycleline reveal" {...bind}>
       <p className="cycleline__k">Operating cycle</p>
       <ol>{CYCLE.map((c, k) => (<li key={c.k} className={k === i ? "is-active" : k < i ? "is-past" : ""}><button type="button" onClick={() => setI(k)} aria-pressed={k === i}><Icon name={c.icon} size={16} />{c.k}</button></li>))}</ol>
-      <p className="cycleline__t"><b>{CYCLE[i].k}.</b> {CYCLE[i].t}</p>
+      <p className="cycleline__t">{CYCLE[i].kinds && <EmblemStack kinds={CYCLE[i].kinds} size={22} />}<span><b>{CYCLE[i].k}.</b> {CYCLE[i].t}</span></p>
     </div>
   );
 }
 function FrameworkRail() {
-  return (<ul className="frail">{FRAMEWORK_RAIL.map((f) => (<li key={f.t}><Link to={f.to}><Tile icon={f.icon} mark={f.mark} sm size={20} /><span><b>{f.t}</b>{f.d}</span></Link></li>))}</ul>);
+  return (<ul className="frail">{FRAMEWORK_RAIL.map((f) => (<li key={f.t}><Link to={f.to}><Tile icon={f.icon} mark={f.mark} emblem={f.kind} sm size={20} /><span><b>{f.t}</b>{f.d}</span></Link></li>))}</ul>);
 }
 function ResponsibilitySection() {
   return (
     <section id="operating-model" className="band" aria-labelledby="om-title">
       <div className="wrap">
-        <SectionHead eyebrow="How we operate" title="V Pilot operates. Your leadership decides." id="om-title" lead="Before work begins, we agree which systems and controls V Pilot will run, who approves material changes and where issues escalate. Our specialists maintain the operating backlog and verify the work we can close. Your authorised owners retain material approvals and formal risk acceptance. PUDICA Autonomy supports eligible validation and execution within those boundaries." />
+        <SectionHead eyebrow="How we operate" title="Delegate the work. Keep control of the decisions." id="om-title" lead="Before work begins, we agree which systems and controls V Pilot will run, who approves material changes and where issues escalate. Our specialists maintain the operating backlog and verify the work we can close. Your leadership retains policy approval, material production authorisation, formal residual-risk acceptance and release decisions. The products evidence and execute only within those boundaries." />
         <OperatingLanes />
         <CycleLine />
         <FrameworkRail />
-        <p className="inline-links reveal"><Link to="/services#how-to-engage">Compare Specialist Engagement, Co-Managed Operations and Fully Managed Operations <Icon name="arrow" size={16} /></Link></p>
+        <p className="inline-links reveal"><Link to="/services#how-to-engage">Compare SaaS self-service, co-managed and fully managed engagement <Icon name="arrow" size={16} /></Link></p>
       </div>
     </section>
   );
@@ -103,8 +128,8 @@ function ToolsHome() {
   return (
     <section id="tools" className="band band--navy pudica pudica--page" aria-labelledby="tools-home-title">
       <div className="wrap">
-        <SectionHead eyebrow="Work with the tools you already have" title="Turn supported findings and alerts into work someone owns." id="tools-home-title" lead="A scanner finding, security alert, identity or endpoint event, application finding or backup report can start the work. We confirm what can be integrated, imported or reviewed manually. An operator connects the evidence to a service, assigns an owner and defines what will prove closure. Receiving evidence does not grant permission to change a system." />
-        <IntakeFlow steps={HOME_TOOL_STEPS} note={<><b>Keeping your existing tools can work, but not every tool or output is supported.</b> Connector details and validation mechanics sit on the PUDICA page.</>} />
+        <SectionHead eyebrow="Work with the tools you already have" title="Turn supported findings and alerts into work someone owns." id="tools-home-title" lead="A scanner finding, security alert, device or identity event, application finding or backup report can start the work. We confirm what can be integrated, imported or reviewed manually. An operator connects the evidence to a service, assigns an owner and defines what will prove closure. Receiving evidence does not grant permission to change a system." />
+        <IntakeFlow steps={HOME_TOOL_STEPS} note={<><b>Keeping your existing tools can work, but not every tool or output is supported.</b> Infrastructure connectors and validation mechanics sit on the PUDICA page; device and identity sources on the NPDI page; scanners and pipelines on the ProdSecApps page.</>} />
         <p className="inline-links reveal"><Link to="/pudica-autonomy#validation-architecture">See the Validation Architecture <Icon name="arrow" size={16} /></Link></p>
       </div>
     </section>
@@ -114,7 +139,7 @@ function AutonomyReadinessHome() {
   return (
     <section id="autonomy-readiness" className="band" aria-labelledby="ar-home-title">
       <div className="wrap">
-        <SectionHead eyebrow="Autonomy Readiness" title="Expand automation only when the workflow is ready." id="ar-home-title" lead="Start with observation and recommendations. Progress to human-approved execution, then to policy-governed execution only where repeatability, observability, recovery and human override have been demonstrated. The readiness levels are criteria, not a timetable." />
+        <SectionHead eyebrow="PUDICA Autonomy Readiness" title="Expand automation only when the workflow is ready." id="ar-home-title" lead="AI may assist analysis and isolated validation, but it never holds production credentials. Start with observation and recommendations. Progress to human-approved execution, then to policy-governed execution only where repeatability, observability, recovery and human override have been demonstrated. The readiness levels are criteria, not a timetable." />
         <AdoptionJourney id="readiness-home" />
         <div className="ladderbox reveal">
           <div>
@@ -134,11 +159,11 @@ function ServicesOverview() {
   return (
     <section id="services-overview" className="band band--cloud" aria-labelledby="svc-over-title">
       <div className="wrap">
-        <SectionHead eyebrow="Service catalogue" title="Three service categories. One accountable operator." id="svc-over-title" lead="Choose the work first, then choose who runs it. Delegate recurring operations, commission a defined solution, or take on governance, risk and compliance. Each category has its own scope, owners and evidence. Open a service to see how it works and what you receive." />
-        <ul className="svcats">
+        <SectionHead eyebrow="Service catalogue" title="Every product comes with defined managed services." id="svc-over-title" lead="Choose the work first, then choose who runs it. Each service names its deliverables, prerequisites, exclusions and the evidence that proves completion. Open a service to see how it works and what you receive." />
+        <ul className="svcats svcats--4">
           {HOME_CATEGORIES.map((c, k) => (
             <li key={c.key} className={`svcat svcat--${c.key} tilt reveal`} data-tilt="4" style={{ "--i": k }}>
-              <header><Tile icon={c.icon} emblem={c.emblem} /><div><p className="svcat__eyebrow">{c.eyebrow}</p><h3>{c.title}</h3></div></header>
+              <header><ProductLogo product={productBy(c.product)} size={c.product === "pudica" ? 44 : 30} wordmark={false} /><div><p className="svcat__eyebrow">{c.eyebrow}</p><h3>{c.title}</h3></div></header>
               <p className="svcat__copy">{c.copy}</p>
               <p className="svcat__for"><Icon name="users" size={15} />{c.for}</p>
               <ul className="svcat__list">
@@ -149,13 +174,14 @@ function ServicesOverview() {
             </li>
           ))}
         </ul>
-        <p className="inline-links reveal"><Link to="/services#how-to-engage">Compare Specialist Engagement, Co-Managed and Fully Managed operations <Icon name="arrow" size={16} /></Link><Link to="/company/profile">Read the company profile <Icon name="arrow" size={16} /></Link></p>
+        <p className="inline-links reveal"><Link to="/services">Browse the full service catalogue <Icon name="arrow" size={16} /></Link><Link to="/services#how-to-engage">Compare engagement options <Icon name="arrow" size={16} /></Link><Link to="/company/profile">Read the company profile <Icon name="arrow" size={16} /></Link></p>
       </div>
     </section>
   );
 }
 export function Home({ reduced }) {
-  return (<><Hero reduced={reduced} /><BuyPaths /><CisoGap /><ResponsibilitySection /><ToolsHome /><AutonomyReadinessHome /><ServicesOverview /><CtaBand title="Bring us one operation you need to make more reliable." lead="Tell us where work is backing up, which system matters most and what your team wants to retain. We'll identify a sensible first step." secondary={null} /></>);
+  return (<><Hero reduced={reduced} /><Portfolio />
+      <PortfolioBlueprint id="portfolio-blueprint" /><section className="band" aria-label="Four-product reference architecture"><div className="wrap"><ArchitectureExplorer compact architecture="portfolio" /></div></section><ArchitectureHome /><CisoGap /><ResponsibilitySection /><RiskLoopHome /><ToolsHome /><AutonomyReadinessHome /><ServicesOverview /><CtaBand title="Bring us one operation you need to make more reliable." lead="Tell us whether the priority is risk, infrastructure, workspaces or applications, which system matters most and what your team wants to retain. We'll identify one sensible first step." secondary={["Explore the four products", "/products"]} /></>);
 }
 /* HOME · The operating gap: six steps, one worked example */
 function FindingFlow() {
@@ -182,19 +208,32 @@ function FindingFlow() {
 }
 function CisoGap() {
   return (
-    <section id="gap" className="band band--cloud" aria-labelledby="gap-title">
+    <section id="gap" className="band band--cloud gapx" aria-labelledby="gap-title">
       <div className="wrap">
-        <header className="gap__head reveal">
-          <Eyebrow>The operating gap</Eyebrow>
-          <h2 id="gap-title">A finding is not a fix. A backup is not a recovery test.</h2>
-          <p className="lead">Tools surface issues. Someone still has to confirm which service is affected, decide what can change and verify that the result holds in production. We agree who owns each step before work begins, so your team can tell verified closure from an issue that still needs an owner or a decision.</p>
-        </header>
-        <FindingFlow />
-        <ul className="gapproof">{GAP_PROOF.map((p, k) => (<li key={p.t} className="gapproof__card tilt reveal" data-tilt="6" style={{ "--i": k }}><Tile icon={p.icon} /><p className="gapproof__k">{p.k}</p><h3>{p.t}</h3><p>{p.d}</p></li>))}</ul>
-        <div className="whystrip reveal">
-          <div className="whystrip__head"><Emblem kind="vpilot" size={30} /><div><p className="eyebrow">Why V Pilot?</p><h3>Someone has to run the work, and prove it.</h3></div></div>
-          <ul>{WHY_REASONS.slice(0, 3).map((w) => (<li key={w.t}><Icon name={w.icon} size={18} /><span><b>{w.t}</b>{w.d}</span></li>))}</ul>
-          <Link className="textlink" to="/company#why">More about V Pilot <Icon name="arrow" size={15} /></Link>
+        <div className="gapx__grid">
+          <header className="gap__head reveal">
+            <Eyebrow>The operating gap</Eyebrow>
+            <h2 id="gap-title">Tools surface issues. Someone still has to close them.</h2>
+            <p className="lead">Someone has to confirm which service is affected, decide what can change and verify that the result holds in production. We agree who owns each step before work begins, so your team can tell verified closure from an issue that still needs an owner or a decision.</p>
+          </header>
+          <ul className="ledger" aria-label="What tools surface, and what must be proven">
+            {GAP_LEDGER.map((g, k) => (
+              <li key={g.a} className="ledger__row reveal" style={{ "--i": k }}>
+                <span className="ledger__ico"><Icon name={g.icon} size={18} /></span>
+                <p className="ledger__claim"><span className="ledger__a">{g.a}</span> <span className="ledger__b">{g.b}</span></p>
+                <p className="ledger__proof"><small>What we prove instead</small>{g.proof}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="gapx__console reveal">
+          <div className="gapx__bar"><span className="gapx__dots" aria-hidden="true"><i /><i /><i /></span><b>Operating record</b><span>Worked example · one finding, six owned steps</span><em>Illustrative</em></div>
+          <FindingFlow />
+        </div>
+        <ul className="gapproof">{GAP_PROOF.map((p, k) => (<li key={p.t} className="gapproof__card tilt reveal" data-tilt="6" style={{ "--i": k }}><span className="gapproof__seal"><Icon name={p.icon} size={24} /></span><p className="gapproof__k">{p.k}</p><h3>{p.t}</h3><p>{p.d}</p></li>))}</ul>
+        <div className="whyx reveal">
+          <div className="whyx__brand"><span className="whyx__plate"><Emblem kind="vpilot" size={58} /></span><div><p className="eyebrow">Why V Pilot?</p><h3>Someone has to run the work, and prove it.</h3><Link className="textlink" to="/company#why">More about V Pilot <Icon name="arrow" size={15} /></Link></div></div>
+          <ol className="whyx__list">{WHY_REASONS.slice(0, 3).map((w, k) => (<li key={w.t}><span className="whyx__n">0{k + 1}</span><span><b>{w.t}</b>{w.d}</span></li>))}</ol>
         </div>
       </div>
     </section>
@@ -216,7 +255,7 @@ function OperatingLanes() {
           <Fragment key={l.key}>
             <article className={`lane lane--${l.key} ${step.lanes.includes(k) ? "is-active" : ""}`}>
               <span className="lane__step" aria-hidden="true">{k + 1}</span>
-              <header><Tile icon={l.icon} emblem={l.emblem} /><div><p className="lane__who">{l.who}</p><p className="lane__verb">{l.verb}</p></div></header>
+              <header>{l.kinds ? <EmblemStack kinds={l.kinds} size={30} className="lane__stack" /> : <Tile icon={l.icon} emblem={l.emblem} />}<div><p className="lane__who">{l.who}</p><p className="lane__verb">{l.verb}</p></div></header>
               <p>{l.text}</p>
               <ul className="lane__tags">{l.tags.map((t) => (<li key={t}>{t}</li>))}</ul>
               <p className="lane__out"><span>Output</span>{l.out}</p>

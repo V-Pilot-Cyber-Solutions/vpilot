@@ -9,7 +9,6 @@ import { AnchorBtn, Btn, SectionHead } from "../components/atoms";
 import { Emblem3D, Tile } from "../components/brand";
 import { CONTACT_BRING, CONTACT_PATHS, CONTACT_STEPS } from "../data/contact";
 import { ENGAGEMENT_CHOICES, ENVIRONMENTS, INTERESTS } from "../data/navigation";
-import { GRC } from "../data/services";
 import { ADDRESS, CONTACT_EMAIL, FORM_ENDPOINT, MAP_LINK, MAP_SRC, PHONE, PHONE_HREF } from "../lib/config";
 import { Link, contactTo, enc, useRouter } from "../lib/router";
 
@@ -76,7 +75,7 @@ function MapCard() {
 export function ContactPage() {
   return (
     <>
-      <PageHero art="contours" crumbs={[["Contact"]]} eyebrow="Contact V Pilot" title="Start with the security outcome your business needs." lead="Connect with V Pilot to discuss accountable managed cybersecurity operations, PUDICA Autonomy, NativeTrust Endpoint, GRC as a Service, service assurance or a defined operating gap."
+      <PageHero art="contours" crumbs={[["Contact"]]} eyebrow="Contact V Pilot" title="Start with the security outcome your business needs." lead="Connect with V Pilot to discuss 5Pilot Governance, PUDICA Autonomy, NPDI, ProdSecApps, a managed-service scope or a defined operating gap."
         actions={<><AnchorBtn href="#briefing-form">Schedule an Executive Briefing</AnchorBtn><a className="btn btn--ghost" href={PHONE_HREF}><span>Call V Pilot</span><Icon name="phone" size={16} /></a></>}>
         <div className="glass glass--tag"><Emblem3D kind="vpilot" size={160} label="V Pilot emblem" /><p className="glass__v">We pilot the work. You keep the decisions.</p></div>
       </PageHero>
@@ -99,7 +98,7 @@ export function ContactPage() {
           <div className="hq__row"><Icon name="clock" size={20} /><p>Existing customers with an active incident should use their contracted escalation channel.</p></div>
           <div className="hq__links"><a className="textlink" href={MAP_LINK} target="_blank" rel="noopener noreferrer">Get directions <Icon name="external" size={14} /></a><Link className="textlink" to="/support">Customer support <Icon name="arrow" size={14} /></Link></div></article>
           <div className="reveal" style={{ "--i": 1 }}><MapCard /></div></div></div></section>
-      <section className="vsp-trust" aria-labelledby="before-title"><div className="wrap vsp-trust__in"><div><p className="eyebrow">Before you send</p><h2 id="before-title">Keep sensitive details out of general enquiries.</h2><p>Do not submit passwords, secrets, vulnerability proof, customer data or regulated personal data through general email or this form. Use the Security Disclosure route for suspected vulnerabilities and the customer support route for contracted incidents.</p></div><div className="vsp-trust__btns"><Btn to="/security-disclosure" variant="cyan">Security Disclosure</Btn><Btn to="/support" variant="ghost">Customer Support</Btn></div></div></section>
+      <section className="vsp-trust" aria-labelledby="before-title"><div className="wrap vsp-trust__in"><div><p className="eyebrow">Before you send</p><h2 id="before-title">Keep sensitive details out of general enquiries.</h2><p>Do not submit passwords, secrets, vulnerability proof, customer data or regulated personal data through general email or this form. Use the vulnerability-reporting route in our Security Policy for suspected vulnerabilities and the customer support route for contracted incidents.</p></div><div className="vsp-trust__btns"><Btn to="/security-policy#vulnerability-reporting" variant="cyan">Report a vulnerability</Btn><Btn to="/support" variant="ghost">Customer Support</Btn></div></div></section>
     </>
   );
 }

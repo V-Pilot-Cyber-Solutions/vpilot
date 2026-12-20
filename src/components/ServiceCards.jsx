@@ -1,6 +1,8 @@
 import { Icon } from "./Icon";
 import { Btn, SectionHead } from "./atoms";
-import { CARD_ORDER, GROUPS, GROUP_ANCHOR, GROUP_INTRO, byGroup, bySlug } from "../data/services";
+import { ProductLogo } from "./brand";
+import { CARD_ORDER, GROUPS, GROUP_ANCHOR, GROUP_INTRO, GROUP_KIND, GROUP_ROUTE, byGroup, bySlug } from "../data/services";
+import { productBy } from "../data/portfolio";
 import { Link } from "../lib/router";
 
 /* ==========================================================================
@@ -8,15 +10,13 @@ import { Link } from "../lib/router";
    ========================================================================== */
 export const briefLink = (s) => `/services/${s}`;
 export function ServiceCard({ s, i = 0 }) {
-  const briefs = (s.briefs || []).map(bySlug);
   return (
-    <li className={`card tilt reveal ${s.umbrella ? "card--umbrella" : ""}`} data-tilt="5" style={{ "--i": i % 3 }}>
-      <p className="card__group"><Icon name={s.icon} size={16} />{s.eyebrow}</p>
+    <li className={`card card--${s.group} tilt reveal`} data-tilt="5" style={{ "--i": i % 3 }}>
+      <p className="card__group"><Icon name={s.icon} size={16} />{s.eyebrow}{s.code && <span className="card__code">{s.code}</span>}</p>
       <h3>{s.name}</h3>
       <p className="card__scope">{s.blurb}</p>
-      {briefs.length > 0 && (<ul className="card__briefs" aria-label="Briefs">{briefs.map((b) => (<li key={b.slug}><Link to={briefLink(b.slug)}><Icon name={b.icon} size={15} /><span><b>{b.name}</b>{b.blurb}</span></Link></li>))}</ul>)}
       <p className="card__ev"><b>Example evidence</b>{s.evidence}</p>
-      <Link className="card__cta" to={briefLink(s.slug)}>{s.umbrella ? "Explore GRC as a Service" : briefs.length ? "Explore both briefs" : "Explore this service"} <Icon name="arrow" size={16} /></Link>
+      <Link className="card__cta" to={briefLink(s.slug)}>Explore this service <Icon name="arrow" size={16} /></Link>
     </li>
   );
 }
@@ -25,17 +25,21 @@ export function IndependencePanel() {
     <aside className="indep reveal" style={{ "--i": 2 }} aria-label="Independence statement">
       <p className="indep__k"><Icon name="shield" size={16} /> Independence</p>
       <h3>V Pilot supports readiness, control operation, evidence and corrective action.</h3>
-      <p>Independent certification, attestation and formal audit conclusions remain separate. GRC as a Service coordinates evidence and priorities; it does not own a formal DPO's independent judgement, award certification or make an assessor's conclusions. Customer leadership retains risk acceptance.</p>
+      <p>Certification, attestation and formal audit conclusions remain with independent bodies. 5Pilot coordinates evidence and priorities; it does not award certification, take on a formal DPO's independent judgement or accept risk on your behalf. Customer leadership retains risk acceptance.</p>
     </aside>
   );
 }
 export function GroupSection({ g, band, extra, cta }) {
   const items = CARD_ORDER[g] ? CARD_ORDER[g].map(bySlug) : byGroup(g);
   const [title, lead] = GROUP_INTRO[g];
+  const product = GROUP_KIND[g] ? productBy(GROUP_KIND[g]) : null;
   return (
-    <section id={GROUP_ANCHOR[g]} className={`band ${band || ""}`} aria-labelledby={`${g}-title`}>
+    <section id={GROUP_ANCHOR[g]} className={`band ${band || ""}`} aria-labelledby={`${g}-title`} data-tone={{ govern: "gold", pudica: "green", native: "blue", apps: "violet", specialist: "teal" }[g]}>
       <div className="wrap">
-        <SectionHead eyebrow={GROUPS[g]} title={title} id={`${g}-title`} lead={lead} />
+        <div className="grouphead">
+          <SectionHead eyebrow={GROUPS[g]} title={title} id={`${g}-title`} lead={lead} />
+          {product && <Link className="grouphead__logo reveal" to={GROUP_ROUTE[g]} aria-label={`${product.name} overview`}><ProductLogo product={product} size={product.key === "pudica" ? 56 : 40} /><span>Product overview <Icon name="arrow" size={14} /></span></Link>}
+        </div>
         <ul className={`cards ${items.length === 2 || items.length === 4 ? "cards--2" : ""}`}>{items.map((s, i) => (<ServiceCard key={s.slug} s={s} i={i} />))}</ul>
         {extra}
         {cta && <div className="sect-cta reveal"><Btn to={cta[1]}>{cta[0]}</Btn></div>}
