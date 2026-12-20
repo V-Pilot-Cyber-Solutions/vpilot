@@ -1,4 +1,5 @@
 import { Icon } from "./Icon";
+import { EmblemStack } from "./brand";
 import { ADOPTION } from "../data/platform";
 import { useSequence } from "../hooks/index";
 
@@ -16,6 +17,7 @@ export function StepRail({ items, delays, id, dark, gateLabel = "Customer decisi
               <span className="rstep__n">{k + 1}</span>
               <span className="rstep__ico"><Icon name={s.icon} size={s.gate ? 26 : 24} /></span>
               <span><b>{s.t}</b>{s.d}</span>
+              {s.kinds && <EmblemStack kinds={s.kinds} size={22} className="rstep__emb" />}
               {s.out && <span className="rstep__out"><b>Deliverable</b>{s.out}</span>}
               {s.gate && gateLabel && <em className="rstep__gate">{gateLabel}</em>}
             </button>

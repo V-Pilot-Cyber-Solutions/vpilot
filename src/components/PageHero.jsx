@@ -1,7 +1,6 @@
 import { useRef } from "react";
 import { useParallax } from "../hooks/index";
 import { Link } from "../lib/router";
-import { Home } from "../pages/HomePage";
 
 export function PageHero({ crumbs = [], eyebrow, title, lead, actions, art = "contours", children, compact }) {
   const bg = useRef(null);

@@ -1,4 +1,52 @@
-# vpilot-site v11 (modular)
+# vpilot-site v13 · premium surfaces, 5D Security Operations, four-product SaaS sign-in
+
+V13 is built on V12. See CHANGES_V13.md for what changed; everything below from V12 still applies.
+
+## V12 base · four-product portfolio + narrative motion system
+
+**We Pilot Your Security Operations.** Delegate the work. Keep control of the decisions.
+
+v12 rebuilds vpilot.org around the four independently purchasable products, keeping the
+existing modular layout, components and long-form narratives:
+
+| Product | Route | Role |
+|---|---|---|
+| 5Pilot Governance | `/5pilot-governance` | Five pillars (GOV-01…GOV-08) + CISO as a Service (GOV-06, cross-pillar) |
+| PUDICA Autonomy | `/pudica-autonomy` | Compliance · SIEM · Respond · Remediate · Recover |
+| NativePilot | `/nativepilot` | Endpoint & Intune · Identity & Zero-Trust Workspace · IT Support & ITSM |
+| ProdSecApps | `/prodsecapps` | Architecture · DevSecOps & CI/CD · Remediation & release · Runtime & testing |
+
+Single sources of truth: `src/data/portfolio.js` (products), `src/data/services.js` (20 services),
+`src/data/productPages.js` (product page content), `src/lib/config.js` (redirects).
+
+## Narrative motion system (new)
+
+- `src/components/NarrativeStage.jsx`: one fixed, continuous background on every page (photo,
+  tone-shifting aurora, scroll-travelling perspective grid, orbit rings, star field, beam, vignette).
+- `src/hooks/useNarrative.js`: every top-level `<section>` in `<main>` becomes a scene with `--in`/`--out`
+  scroll variables. Content rises from depth and recedes in 3D while the background stays in place.
+  The active scene's tone (gold, green, blue, violet, cyan, teal) recolours the stage.
+- `SceneRail`: a keyboard-accessible scene index with counter and progress bar (desktop).
+- `src/styles/narrative.css`: light sections become floating sheets; dark sections sit on the stage.
+  Natural section heights are never clamped. Reduced motion: static stage, no transforms. Print: plain.
+- To force a tone on a section, add `data-tone="gold|green|blue|violet|cyan|teal"`.
+
+## Redirects
+
+Retired URLs (NativeTrust, GRC as a Service, the old MSO service slugs) move to their new pages in-app
+(`REDIRECTS` in `src/lib/config.js`) and as real 301s in `public/_redirects` and `public/.htaccess`.
+`public/sitemap.xml` lists the 47 canonical URLs.
+
+## Before publishing
+
+- Confirm each capability's status (Available / Pilot / In development / Planned) in `src/data/compare.js`.
+- Legal review: trademark list in `src/data/legal.jsx` (5Pilot, NativePilot now included).
+- Logos: `public/assets/5pilot-*.png`, `nativepilot-*.png`, `pudica-pentagon.png` were cut from the supplied
+  artwork; replace with vector masters when approved.
+
+---
+
+## v11 notes (still applicable)
 
     npm install
     npm run dev       # http://localhost:5173
@@ -8,27 +56,22 @@
 
 | To change | Edit |
 |---|---|
-| Home page layout and copy | `src/pages/HomePage.jsx`, `src/styles/home.css`, `src/data/home.js` |
-| Home: the three service categories | `HOME_CATEGORIES` in `src/data/home.js` |
-| Services page | `src/pages/ServicesPage.jsx`, `src/styles/services.css` |
-| Any service page, including NativeTrust Endpoint and GRC as a Service | `src/data/services.js` (content), `src/pages/ServiceDetail.jsx` (layout), `src/styles/service-detail.css` |
-| Managed Security Operations (the six cards) | `MSO_SLUGS` in `src/data/services.js`, `src/pages/MsoPage.jsx` |
-| PUDICA Autonomy page | `src/pages/PudicaPage.jsx`, `src/styles/pudica.css`, `src/data/platform.js` |
-| The six workstreams (Capabilities) | `WORKSTREAMS` in `src/data/platform.js` |
-| Compare Operating Models, capability status, quote lines | `src/pages/ComparePage.jsx`, `src/data/compare.js`, `src/styles/compare.css` |
-| Solutions | `src/pages/ProductsPage.jsx`, `src/data/solutions.js` |
-| Company, Careers, Contact, Legal | `src/pages/CompanyPage.jsx` / `CareersPage.jsx` / `ContactPage.jsx` / `LegalPages.jsx`, each with its own stylesheet |
-| Header menus (Autonomy, Solutions, Services, Resources, Company) | `MENUS` in `src/data/navigation.js`, `src/components/Header.jsx`, `src/styles/header.css` |
-| Footer | `FOOTER_GROUPS` in `src/data/navigation.js`, `src/components/Footer.jsx` |
-| Ask V Pilot chat | `ASK_FAQ` in `src/data/navigation.js`, `src/components/AskVPilot.jsx`, `src/styles/ask-vpilot.css` |
-| Campaign ticker, header button, contact details, redirects | `src/lib/config.js` (`OFFER`, `HEADER_CTA`, `CONTACT_EMAIL`, `REDIRECTS`) |
-| Colours, fonts, buttons, spacing | `src/styles/base.css` (`:root` tokens) |
-
-Every page file starts with a comment naming its stylesheet and content file. A page only imports its own CSS, so changing `home.css` cannot affect other pages. Rules that several pages share live in `base.css`, `shared.css`, `cards.css` and `platform.css`.
+| Product names, roles, boundaries, logos, entry offers | `src/data/portfolio.js` |
+| Any service page (20 services) | `src/data/services.js` (content), `src/pages/ServiceDetail.jsx` (layout) |
+| 5Pilot, NativePilot, ProdSecApps pages | `src/pages/ProductPages.jsx`, `src/data/productPages.js` |
+| PUDICA Autonomy page | `src/pages/PudicaPage.jsx`, `src/data/platform.js` |
+| Home | `src/pages/HomePage.jsx`, `src/data/home.js`, `src/styles/home.css` |
+| Products overview, Services, Managed services | `ProductsPage.jsx`, `ServicesPage.jsx`, `MsoPage.jsx` |
+| Compare operating models, capability status, quote lines | `src/pages/ComparePage.jsx`, `src/data/compare.js` |
+| Header menus, footer, Ask V Pilot answers | `src/data/navigation.js` |
+| Redirects, contact details, header button | `src/lib/config.js` |
+| Narrative stage and 3D scenes | `NarrativeStage.jsx`, `hooks/useNarrative.js`, `styles/narrative.css` |
+| Portfolio cards, pillars, logo plates | `src/components/Portfolio.jsx`, `src/styles/portfolio.css` |
+| Colours, fonts, buttons | `src/styles/base.css` (`:root` tokens) |
 
 ## Routing
 `src/App.jsx` holds the route table (`resolve`), page titles, meta descriptions and canonical tags. Moved URLs are in `REDIRECTS` (`src/lib/config.js`):
-`/services/ciso-as-a-service` -> `/services/grc-as-a-service`, `/products/5pilot-cloud` -> `/products/compare`, the old Operating Model and NativeTrust paths, and more.
+Moved URLs are in `REDIRECTS` (`src/lib/config.js`), including every retired NativeTrust, GRC as a Service and Managed Security Operations service path.
 `public/_redirects` carries the same moves as real 301s for Netlify or Cloudflare Pages. GitHub Pages cannot do server redirects.
 
 ## Motion inventory
@@ -37,4 +80,4 @@ Components: 3D V Pilot and PUDICA emblems, ProdSecOps/ProdSecApps infinity-loop 
 
 ## Before launch
 Set `FORM_ENDPOINT` in `src/lib/config.js` so enquiries are submitted rather than drafted as email. Switch `HEADER_CTA` to the Free Trial values only when the trial is approved.
-Confirm: what activates immediately, who acts under Virtual Support, and which endpoint and browser controls NativeTrust Endpoint includes.
+Confirm: what activates immediately in each SaaS subscription, which NativePilot workspace controls are generally available, and capability status for every product line.

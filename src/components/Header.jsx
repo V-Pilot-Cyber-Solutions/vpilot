@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
 import { Btn } from "./atoms";
-import { BrandLogo, Emblem } from "./brand";
+import { BrandLogo, Emblem, ProductEmblem, kindOfName } from "./brand";
 import { MENUS } from "../data/navigation";
 import { useMedia } from "../hooks/index";
-import { HEADER_CTA, OFFER, PUDICA_SIGNIN } from "../lib/config";
+import { HEADER_CTA, OFFER, SAAS_SIGNIN } from "../lib/config";
 import { Link, contactTo, offerTo, useRouter } from "../lib/router";
 
 /* ==========================================================================
@@ -70,7 +70,7 @@ export function Header({ reduced }) {
     <header ref={headerRef} className={`masthead ${scrolled ? "is-scrolled" : ""}`} onMouseLeave={leave}>
       <div className="progress" aria-hidden="true" />
       <div className="utility"><div className="utility__in"><OfferTicker reduced={reduced} />
-        <div className="utility__links"><Link to="/support">Customer Support</Link><Link to="/contact">Contact</Link><a className="utility__signin" href={PUDICA_SIGNIN} target="_blank" rel="noopener noreferrer">PUDICA Sign-in <Icon name="external" size={11} /></a></div></div></div>
+        <div className="utility__links"><Link to="/support">Customer Support</Link><Link to="/contact">Contact</Link><a className="utility__signin" href={SAAS_SIGNIN} target="_blank" rel="noopener noreferrer" aria-label="Product sign-in for 5Pilot, PUDICA, NPDI and ProdSecApps (opens the V Pilot marketplace)">Product Sign-in <Icon name="external" size={11} /></a></div></div></div>
       <div className="primary">
         <Link className="brand" to="/" aria-label="V Pilot Cyber Solutions LLP, home"><BrandLogo reduced={reduced} width="190" height="87" /></Link>
         {wide && (<nav className="menus" aria-label="Primary"><ul>{MENUS.map((m) => (
@@ -86,7 +86,7 @@ export function Header({ reduced }) {
           {(
             <div className="mega__in">
               <div className="mega__lead"><p className="mega__kicker">{m.label}</p><p className="mega__title">{m.lead}</p><Link className="mega__all" to={m.to}>View {m.label} <Icon name="arrow" size={14} /></Link></div>
-              <div className={`mega__groups ${m.wide ? "mega__groups--3" : ""}`}>{m.groups.map((g) => (<div key={g.title} className="mega__group"><p className="mega__gtitle">{g.title}</p><ul>{g.links.map(([t, h]) => (<li key={t}><Link to={h}>{t}</Link></li>))}</ul></div>))}{m.note && <p className="mega__note">{m.note}</p>}</div>
+              <div className={`mega__groups ${m.wide ? (m.groups.length > 3 ? "mega__groups--4" : "mega__groups--3") : ""}`}>{m.groups.map((g) => (<div key={g.title} className="mega__group"><p className="mega__gtitle">{g.title}</p><ul>{g.links.map(([t, h]) => (<li key={t}><Link to={h} className={kindOfName(t) ? "mega__plink" : undefined}>{kindOfName(t) && <ProductEmblem kind={kindOfName(t)} size={20} />}{t}</Link></li>))}</ul></div>))}{m.note && <p className="mega__note">{m.note}</p>}</div>
               <Link className="mega__feature" to={m.feature[1]}>{m.emblem && <Emblem kind={m.emblem} size={64} className="mega__emb" />}<span>{m.feature[0]}</span><Icon name="arrow" /></Link>
             </div>
           )}
@@ -104,7 +104,7 @@ export function Header({ reduced }) {
               </div>
             ))}
             <div className="drawer__cta"><Btn to={contactTo(HEADER_CTA.interest)} variant="cyan">{HEADER_CTA.label}</Btn><Btn to={contactTo("PUDICA Autonomy demo")} variant="outline">Request a PUDICA Demo</Btn></div>
-            <div className="drawer__utility"><Link to="/support">Customer Support</Link><Link to="/contact">Contact</Link><a href={PUDICA_SIGNIN} target="_blank" rel="noopener noreferrer">PUDICA Sign-in (pudica.io)</a></div>
+            <div className="drawer__utility"><Link to="/support">Customer Support</Link><Link to="/contact">Contact</Link><a className="drawer__signin" href={SAAS_SIGNIN} target="_blank" rel="noopener noreferrer">Product Sign-in</a></div>
           </nav>
         </div>
       )}

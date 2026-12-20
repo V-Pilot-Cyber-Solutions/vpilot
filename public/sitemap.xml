@@ -2,236 +2,237 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vpilot.org/</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>2026-12-18</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://vpilot.org/products</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/products/compare</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/5pilot-governance</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://vpilot.org/pudica-autonomy</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/nativepilot</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/prodsecapps</loc>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://vpilot.org/services</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://vpilot.org/managed-security-operations</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/products</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/products/compare</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/services/vulnerability-compliance-remediation-management</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/services/security-baselines-configuration-drift</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/services/vulnerability-remediation</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/services/managed-detection-siem-operations</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/services/incident-readiness-response</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/services/backup-recovery-assurance</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/services/nativetrust-endpoint</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/services/managed-identity-it-operations</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/services/application-security-governance</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/services/secure-cloud-migration</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/services/digital-forensics-training-investigations</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/services/grc-as-a-service</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/services/certification-readiness</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/services/enterprise-risk-vendor-assurance</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vpilot.org/services/privacy-operations-dpo-support</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://vpilot.org/solutions/application-trust</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://vpilot.org/solutions/secure-business-transformation</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://vpilot.org/solutions/incident-recovery-readiness</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://vpilot.org/resources</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://vpilot.org/resources/frameworks</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://vpilot.org/resources/sample-change-decision</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://vpilot.org/resources/executive-assurance-summary</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-18</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://vpilot.org/company</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://vpilot.org/company/profile</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://vpilot.org/company/careers</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://vpilot.org/contact</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://vpilot.org/support</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://vpilot.org/legal</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.2</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://vpilot.org/privacy</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://vpilot.org/terms</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://vpilot.org/cookies</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://vpilot.org/security-disclosure</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://vpilot.org/security-policy</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://vpilot.org/accessibility</loc>
-    <lastmod>2026-11-26</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.5</priority>
   </url>
-</urlset>
+  <url>
+    <loc>https://vpilot.org/services/enterprise-risk-threat-intelligence</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/isms-compliance-certification-readiness</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/third-party-supply-chain-assurance</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/privacy-data-ai-governance</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/application-security-governance</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/ciso-as-a-service</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/pudica-compliance</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/pudica-siem</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/pudica-respond</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/pudica-remediate</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/pudica-recover</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/endpoint-intune-operations</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/zero-trust-workspace</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/it-support-itsm</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/architecture-threat-modeling</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/devsecops-pipeline-assurance</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/remediation-release-assurance</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/runtime-waf-independent-testing</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/secure-cloud-migration</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vpilot.org/services/digital-forensics-training-investigations</loc>
+    <lastmod>2026-12-18</lastmod>
+    <priority>0.7</priority>
+  </url>
+<url><loc>https://vpilot.org/architecture</loc></url><url><loc>https://vpilot.org/architecture/5pilot</loc></url><url><loc>https://vpilot.org/architecture/pudica</loc></url><url><loc>https://vpilot.org/architecture/nativepilot</loc></url><url><loc>https://vpilot.org/architecture/prodsecapps</loc></url><url><loc>https://vpilot.org/resources/articles/accountable-cybersecurity-architecture</loc></url><url><loc>https://vpilot.org/resources/articles/5pilot-governance-evidence-and-decisions</loc></url><url><loc>https://vpilot.org/resources/articles/pudica-governed-cyberops-lifecycle</loc></url><url><loc>https://vpilot.org/resources/articles/pudica-six-layer-remediation-taxonomy</loc></url><url><loc>https://vpilot.org/resources/articles/npdi-managed-endpoints-and-itsm</loc></url><url><loc>https://vpilot.org/resources/articles/npdi-vs-vdi-workspace-decision</loc></url><url><loc>https://vpilot.org/resources/articles/prodsecapps-secure-application-lifecycle</loc></url><url><loc>https://vpilot.org/resources/articles/5d-security-operations-earth-air-water-space-fire</loc></url><url><loc>https://vpilot.org/resources/articles/architecture-intelligence-brief-issue-one</loc></url></urlset>

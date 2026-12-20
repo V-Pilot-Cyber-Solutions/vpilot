@@ -1,33 +1,33 @@
-/* PAGE: Every service page (/services/:slug), including NativeTrust Endpoint and the GRC as a Service category
+/* PAGE: Every service page (/services/:slug) across 5Pilot, PUDICA, NPDI, ProdSecApps and specialist engagements
    Styles: styles/service-detail.css
    Content: data/services.js (SERVICES, NT_ENDPOINT) */
 import "../styles/service-detail.css";
 import { CtaBand } from "../components/CtaBand";
 import { Icon } from "../components/Icon";
 import { PageHero } from "../components/PageHero";
-import { IndependencePanel, ServiceCard, briefLink } from "../components/ServiceCards";
+import { IndependencePanel } from "../components/ServiceCards";
 import { AnchorBtn, Btn, SectionHead } from "../components/atoms";
-import { Emblem, FrameworkMark, Tile } from "../components/brand";
+import { Emblem, ProductLogo, Tile } from "../components/brand";
 import { CheckList, FlowChain, KeyCall, ParaGrid, SampleRecord, SpecTable, ThreeCols, UseCases } from "../components/detail";
-import { GRC_AREAS, bySlug } from "../data/services";
+import { productBy } from "../data/portfolio";
+import { GROUPS, GROUP_KIND, GROUP_ROUTE } from "../data/services";
 import { Link, contactTo } from "../lib/router";
-import { Hero } from "./HomePage";
 
 /* ==========================================================================
    SERVICE DETAIL (one structure for every service)
    Hero > When this fits > What V Pilot delivers > How we work with your team > What it looks like in practice > Evidence and next step
    ========================================================================== */
 export function ServiceDetail({ item }) {
-  const parent = item.parent ? bySlug(item.parent) : null;
-  const briefs = (item.briefs || []).map(bySlug);
   const interest = item.name;
-  const crumbs = [["Services", "/services"], ...(parent ? [[parent.name, `/services/${parent.slug}`]] : item.areaOf ? [["GRC as a Service", "/services/grc-as-a-service"]] : []), [item.name]];
+  const product = GROUP_KIND[item.group] ? productBy(GROUP_KIND[item.group]) : null;
+  const crumbs = [["Services", "/services"], ...(product ? [[GROUPS[item.group], GROUP_ROUTE[item.group]]] : []), [item.name]];
   return (
     <>
       <PageHero art="contours" crumbs={crumbs} eyebrow={item.eyebrow} title={item.name} lead={<><span className="phero__headline">{item.headline}</span>{item.scope}</>}
         actions={<><Btn to={contactTo(interest)} variant="cyan">{item.cta}</Btn><AnchorBtn href="#practice" variant="ghost">See an example record</AnchorBtn></>}>
         <div className="glass glass--ev">
-          {item.framework ? <FrameworkMark kind={item.framework} size={220} labels /> : <Tile icon={item.icon} dark size={30} />}
+          {product ? <ProductLogo product={product} size={product.key === "pudica" ? 54 : 36} /> : <Tile icon={item.icon} dark size={30} />}
+          {item.code && <p className="glass__code">{item.code}{item.pillar ? ` · Pillar ${item.pillar} of 5` : ""}</p>}
           <p className="glass__k">Evidence you receive</p><p className="glass__v">{item.evidence}</p>
         </div>
       </PageHero>
@@ -41,8 +41,7 @@ export function ServiceDetail({ item }) {
       <section className="band band--cloud" aria-labelledby="d-del"><div className="wrap">
         <SectionHead n="3" eyebrow="What V Pilot delivers" title="The work, and what counts as done." id="d-del" />
         <article className="dwide reveal"><Tile icon={item.icon} /><p>{item.delivers}</p></article>
-        {briefs.length > 0 && (<div className="briefs"><p className="eyebrow reveal">Choose the brief that matches your need</p><ul>{briefs.map((b, k) => (<li key={b.slug} className="bfcard tilt reveal" data-tilt="5" style={{ "--i": k }}><Tile icon={b.icon} /><h3>{b.name}</h3><p className="bfcard__h">{b.headline}</p><p>{b.blurb}</p><Link className="textlink" to={briefLink(b.slug)}>Explore this brief <Icon name="arrow" size={15} /></Link></li>))}</ul></div>)}
-        {item.pudica && (<aside className="pcall reveal"><Emblem kind="pudica" size={34} /><p>{item.pudica}</p></aside>)}
+        {product && (<aside className="pcall reveal"><Emblem kind={product.key} size={34} /><p><b>{product.name}.</b> {product.outcome} {product.boundary} <Link to={product.route}>Product overview</Link></p></aside>)}
           {(item.flow || item.tables || item.bullets || item.paras || item.callouts) && (
             <div id="how-it-runs" className="run">
               <SectionHead eyebrow={item.runEyebrow || "How the work runs"} title={item.runTitle || "From request to verified closure."} id="d-run" lead={item.runLead} />
@@ -65,11 +64,7 @@ export function ServiceDetail({ item }) {
         <div className="practice"><UseCases cases={item.cases} label="Scenario" /><SampleRecord rec={item.record} /></div>
       </div></section>
 
-      {item.umbrella && (<section className="band" aria-labelledby="d-areas"><div className="wrap">
-        <SectionHead eyebrow="The three packages" title="Commission any package independently, or combine them." id="d-areas" lead="Each package names its owners, evidence and decisions. Combine them under one review cadence so leadership sees readiness, risk and privacy in the same forum." />
-        <ul className="cards">{GRC_AREAS.map((s, k) => (<ServiceCard key={s.slug} s={s} i={k} />))}</ul>
-        <div className="gov2"><IndependencePanel /></div>
-      </div></section>)}
+      {item.group === "govern" && (<section className="band" aria-labelledby="d-ind"><div className="wrap"><h2 id="d-ind" className="sr-only">Independence</h2><div className="gov2"><IndependencePanel /></div></div></section>)}
       {item.perspectives && (<section className="band" aria-labelledby="d-persp"><div className="wrap">
         <SectionHead eyebrow="One capability, four perspectives" title="Described from each buyer's point of view." id="d-persp" lead="Identity operations appear in several places. It is one capability seen from different buyer perspectives, not duplicate offers." />
         <ul className="persp">{item.perspectives.map(([t, d], k) => (<li key={t} className="persp__card tilt reveal" data-tilt="4" style={{ "--i": k }}><b>{t}</b><p>{d}</p></li>))}</ul>
@@ -87,7 +82,7 @@ export function ServiceDetail({ item }) {
           </div>
         </div>
       </div></section>
-      <CtaBand title={`Discuss ${item.name}.`} lead="Tell us the business priority. We will discuss what V Pilot would run, what your team would approve and what evidence would show progress." primary={[item.cta, contactTo(interest)]} secondary={["Browse all services", "/services"]} note={item.slug === "incident-readiness-response" ? "Existing customers with an active incident should use their contracted support channel, not the sales form." : undefined} />
+      <CtaBand title={`Discuss ${item.name}.`} lead="Tell us the business priority. We will discuss what V Pilot would run, what your team would approve and what evidence would show progress." primary={[item.cta, contactTo(interest)]} secondary={["Browse all services", "/services"]} note={item.slug === "pudica-respond" ? "Existing customers with an active incident should use their contracted support channel, not the sales form." : undefined} />
     </>
   );
 }

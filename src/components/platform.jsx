@@ -5,6 +5,7 @@ import { Status } from "./atoms";
 import { Tile } from "./brand";
 import { AUTONOMY, LAYERS, RECORD, STAGES, STAGE_DELAYS, SUMMARY_FIELDS, TOOL_SOURCES, TOOL_STEPS, WORKSTREAMS } from "../data/platform";
 import { useSequence } from "../hooks/index";
+import { Link } from "../lib/router";
 
 /* HOME · Work with the tools you already have */
 export function IntakeFlow({ steps = TOOL_STEPS, note }) {
@@ -83,11 +84,12 @@ export function WorkstreamExplorer() {
   const w = WORKSTREAMS[i];
   return (
     <div className="wsx">
-      <div className="wsx__tabs" role="tablist" aria-label="Integrated Security Operations Management workstreams">{WORKSTREAMS.map((x, k) => (<button key={x.name} role="tab" id={`ws-${k}`} aria-selected={k === i} aria-controls="ws-panel" tabIndex={k === i ? 0 : -1} className={k === i ? "is-on" : ""} onClick={() => setI(k)} onKeyDown={(e) => { if (e.key === "ArrowDown" || e.key === "ArrowRight") setI((i + 1) % WORKSTREAMS.length); if (e.key === "ArrowUp" || e.key === "ArrowLeft") setI((i + WORKSTREAMS.length - 1) % WORKSTREAMS.length); }}><Tile icon={x.icon} sm size={20} dark /><span>{x.name}</span></button>))}</div>
+      <div className="wsx__tabs" role="tablist" aria-label="PUDICA Autonomy services">{WORKSTREAMS.map((x, k) => (<button key={x.name} role="tab" id={`ws-${k}`} aria-selected={k === i} aria-controls="ws-panel" tabIndex={k === i ? 0 : -1} className={k === i ? "is-on" : ""} onClick={() => setI(k)} onKeyDown={(e) => { if (e.key === "ArrowDown" || e.key === "ArrowRight") setI((i + 1) % WORKSTREAMS.length); if (e.key === "ArrowUp" || e.key === "ArrowLeft") setI((i + WORKSTREAMS.length - 1) % WORKSTREAMS.length); }}><Tile icon={x.icon} sm size={20} dark /><span>{x.name}</span></button>))}</div>
       <div id="ws-panel" role="tabpanel" aria-labelledby={`ws-${i}`} className="wsx__panel" key={i}>
-        <h3>{w.name}</h3><p className="wsx__promise">{w.promise}</p>
+        <p className="wsx__sub">{w.core ? "Core service" : "Extends the core"} · {w.sub}</p><h3>{w.name}</h3><p className="wsx__promise">{w.promise}</p>
         <div className="wsx__cols"><div><p className="wsx__k">What the buyer can evaluate</p><p>{w.buyer}</p></div><div><p className="wsx__k">Evidence the customer receives</p><p>{w.evidence}</p></div></div>
         <div className="wsx__uses"><p className="wsx__k">Two illustrative uses</p><ul>{w.uses.map((u) => (<li key={u}>{u}</li>))}</ul></div>
+        {w.slug && <Link className="textlink wsx__more" to={`/services/${w.slug}`}>Explore {w.name} <Icon name="arrow" size={15} /></Link>}
       </div>
     </div>
   );

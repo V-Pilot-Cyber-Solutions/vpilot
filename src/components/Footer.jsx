@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Icon } from "./Icon";
-import { BrandLogo, Emblem } from "./brand";
+import { BrandLogo, Emblem, ProductEmblem, kindOfName } from "./brand";
+import { SaasAccess } from "./FiveD";
 import { FOOTER_GROUPS, LEGAL_LINKS } from "../data/navigation";
-import { PUDICA_SIGNIN, SOCIAL } from "../lib/config";
+import { SOCIAL } from "../lib/config";
 import { Link } from "../lib/router";
 
 /* ==========================================================================
@@ -23,7 +24,7 @@ function FooterGroup({ group, open, onToggle, idx }) {
     <section className={`ft-group ft-g${idx} ${open ? "is-open" : ""}`}>
       <button className="ft-toggle" type="button" onClick={onToggle} aria-expanded={open} aria-controls={`ft-list-${idx}`}><span>{group.title}</span><Icon name="chevron" size={16} /></button>
       <h3>{group.title}</h3>
-      <ul id={`ft-list-${idx}`}>{group.items.map(([label, to, priority]) => (<li key={label}><Link className={priority ? "is-priority" : ""} to={to}><span>{label}</span>{priority && <Icon name="arrow" size={12} />}</Link></li>))}</ul>
+      <ul id={`ft-list-${idx}`}>{group.items.map(([label, to, priority]) => (<li key={label}><Link className={`${priority ? "is-priority" : ""} ${kindOfName(label) ? "ft__plink" : ""}`} to={to}>{kindOfName(label) && <ProductEmblem kind={kindOfName(label)} size={18} />}<span>{label}</span>{priority && <Icon name="arrow" size={12} />}</Link></li>))}</ul>
     </section>
   );
 }
@@ -38,18 +39,19 @@ export function Footer({ reduced }) {
           <div className="ft__brand">
             <Link to="/" className="ft__logo" aria-label="V Pilot home"><BrandLogo reduced={reduced} width="230" height="106" loading="lazy" /></Link>
             <h2>Managed Cybersecurity Operations &amp; Assurance.</h2>
-            <p>V Pilot's virtual operations team runs the work you delegate. You keep the decisions. PUDICA Autonomy connects the evidence.</p>
+            <p>Four SaaS products, one accountable partner. V Pilot's operations team runs the work you delegate; your leadership keeps the decisions.</p>
             <div className="ft__follow" role="group" aria-label="V Pilot on social media">
               <p>Follow V Pilot</p>
               <div>{SOCIAL.map(([name, url], k) => (<a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={`V Pilot on ${name}`} title={name} style={{ "--k": k }}><SocialMark name={name} size={19} /></a>))}</div>
             </div>
-            <a className="ft__signin" href={PUDICA_SIGNIN} target="_blank" rel="noopener noreferrer"><Emblem kind="pudica" size={18} />Sign in to PUDICA <Icon name="external" size={13} /></a>
+            
           </div>
           <nav className="ft__nav" aria-label="Footer">
             {FOOTER_GROUPS.map((g, i) => (<FooterGroup key={g.title} idx={i} group={g} open={openGroup === i} onToggle={() => setOpenGroup(openGroup === i ? null : i)} />))}
           </nav>
         </div>
       </section>
+      <section className="ft__saas" aria-label="Product sign-in"><div className="wrap"><SaasAccess compact /></div></section>
       <section className="ft__legal"><div className="wrap ft__legal-in"><p><Emblem kind="vpilot" size={18} className="ft__mini" />© {year} V Pilot Cyber Solutions LLP. All rights reserved.</p><nav aria-label="Legal and trust links">{LEGAL_LINKS.map(([l, to]) => (<Link key={to} to={to}>{l}</Link>))}</nav></div></section>
     </footer>
   );

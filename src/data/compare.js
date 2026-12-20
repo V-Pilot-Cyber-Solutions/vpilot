@@ -1,25 +1,29 @@
-import { asset } from "../lib/config";
-
-export const CMP_COLS = ["Cloud: Customer-Operated", "Cloud: Customer-Operated with V Pilot Remote Support", "Hybrid: Co-Managed or Fully Managed Operations", "NativeTrust Endpoint"];
+/* Compare operating models · /products/compare */
+export const CMP_COLS = ["SaaS self-service", "Co-managed", "Fully managed", "Executive & specialist"];
 export const CMP_ROWS = [
-  ["Day-to-day operator", "Your team", "Your team. V Pilot provides remote guidance.", "V Pilot or shared, by named responsibility", "V Pilot operates the contracted endpoint policies"],
-  ["Who executes a production change", "Your team", "Your team. V Pilot does not execute production changes under this option.", "The operator named in the agreement for each responsibility, within delegated authority", "V Pilot, for the agreed endpoint policies and within agreed authority"],
-  ["First milestone", "Connect a supported environment and validate the first workflow", "Guided onboarding, a pilot and handover to your team", "Map dependencies and transition the agreed scope", "Assess device policies and pilot a representative group"],
-  ["What scales", "Proven workflows across supported cloud assets", "The same workflows, with rollout support", "Approved workflows by site or workload; named operators handle exceptions", "Device groups and supported browser and data controls"],
-  ["Evidence", "Validation, approval and production verification", "The same records plus agreed support reviews", "Operating backlog, exceptions and verification", "Policy coverage, exceptions and corrective actions"],
-  ["Not implied", "Customer-hosted software or delegated operations", "V Pilot production execution, ongoing operations, help desk or continuous monitoring", "Unrestricted production authority or 24/7 coverage", "General IT support, incident response or third-party licences"],
+  ["Day-to-day operator", "Your team, using the licensed product", "Your team and V Pilot, divided by a signed RACI", "V Pilot, within contracted hours and authority", "A named V Pilot specialist for the agreed deliverables"],
+  ["Single point of contact", "Standard product support; no assigned SPOC", "Named SPOC", "Named SPOC", "Named engagement lead"],
+  ["Who executes a production change", "Your team", "The party named in the RACI for that activity", "V Pilot, within delegated authority; material changes need your approval", "Not applicable unless separately scoped"],
+  ["What you retain", "All operations and decisions", "Material decisions, owners, access and approvals", "Material decisions, oversight and dependencies", "Decisions; deliverables are recommendations"],
+  ["Evidence", "Product records and reports", "Shared backlog, RACI evidence and verification", "Operating backlog, exceptions, verification and reviews", "Reports, decision packs and acceptance records"],
+  ["Not implied", "Managed operations or a SPOC", "Unrestricted authority or 24/7 coverage", "Risk acceptance, release approval or 24/7 unless contracted", "Statutory appointment or audit conclusions"],
 ];
-export const CMP_STATUS = { Included: "verified", Optional: "neutral", Scoped: "pending", "Not included": "open" };
+export const CMP_STATUS = { Available: "verified", Pilot: "pending", "In development": "neutral", Planned: "open" };
+/* Capability status: publish only after management confirms each line. Default is "Pilot" until verified. */
 export const CAP_COMPARE = [
-  ["Configuration & Identity Operations", "Scoped", "Approved baselines, identity context and supported workflows."],
-  ["Autonomous Remediations", "Scoped", "Selected configuration, package and application remediation workflows."],
-  ["SIEM & Detection Operations", "Scoped", "Supported telemetry, detection validation and routing."],
-  ["Autonomous Resilience", "Scoped", "Configuration reconstruction and eligible recovery validation. Business-data backup is not included by default."],
-  ["Autonomous Incident Management", "Scoped", "The full package requires active Autonomous Remediations, SIEM & Detection Operations and Autonomous Resilience subscriptions, plus the agreed configuration and identity foundation."],
+  ["5Pilot Governance", "Pilot", "Five pillars and CISO as a Service. Confirm which SaaS workflows are generally available before publication."],
+  ["Compliance Management", "Pilot", "Configuration acquisition and benchmark assessment for supported targets."],
+  ["Integrated SIEM Monitoring", "Pilot", "Supported SIEM environments and connectors only."],
+  ["Autonomous Incident Response", "Pilot", "Playbook exercises and coordinated response within contracted hours."],
+  ["Integrated Vulnerability Remediation", "Pilot", "Isolated validation and approved execution for supported technologies."],
+  ["NextGen Resilience Management", "Pilot", "Recovery drills; business-data backup uses separate technologies."],
+  ["NPDI", "Pilot", "Verified Intune policy management in Microsoft tenants; broader workspace modules by scope."],
+  ["ProdSecApps", "Pilot", "Supported scanners, repositories and pipelines; licences are separate."],
 ];
 export const PRICING_ROWS = [
-  ["PUDICA subscription", "Quoted by scope", "The selected workstreams, in-scope environments and eligible workflows. The billable asset definition, integrations, usage, retention and product support."],
-  ["V Pilot Remote Support", "Quoted by scope", "Included guidance, channels, coverage and review cadence. Remote Support does not include production execution or ongoing operations by V Pilot. Any such work is a separately scoped engagement."],
-  ["Hybrid Operations: Co-Managed or Fully Managed", "Quoted by scope", "Sites, asset classes, covered hours, activities assigned to V Pilot, customer approvals, escalation and what is out of scope."],
-  ["NativeTrust Endpoint", "Quoted by scope", "Supported operating systems, shared-device rules, controls, licences and separately scoped add-ons."],
+  ["5Pilot Governance", "Quoted by scope", "SaaS subscription, selected pillars, managed GRC workflows, and CISO as a Service where chosen."],
+  ["PUDICA Autonomy", "Quoted by scope", "Selected services, in-scope assets, integrations, retention, and the operating model for each service."],
+  ["NPDI", "Quoted by scope", "Tenants, device and user counts, workspace modules, ITSM hours and the operating model."],
+  ["ProdSecApps", "Quoted by scope", "Applications in scope, service families, supported tools and the retest and release cadence."],
+  ["Implementation & specialist", "Quoted by scope", "Assessments, onboarding, migrations and specialist engagements with their own acceptance criteria."],
 ];

@@ -1,63 +1,69 @@
-/* PAGE: Solutions overview (/products)
-   Styles: styles/products.css
-   Content: data/solutions.js, data/home.js (BUY_PATHS) */
+/* PAGE: Products overview (/products)
+   Styles: styles/products.css, styles/portfolio.css
+   Content: data/portfolio.js, data/solutions.js, data/services.js (ADOPT_STAGES) */
 import "../styles/products.css";
 import { CtaBand } from "../components/CtaBand";
 import { Icon } from "../components/Icon";
 import { PageHero } from "../components/PageHero";
+import { EntryOffers, LogoWall, PortfolioCards } from "../components/Portfolio";
 import { StepRail } from "../components/StepRail";
-import { Btn, SectionHead } from "../components/atoms";
-import { Emblem3D, Tile } from "../components/brand";
-import { BUY_PATHS } from "../data/home";
+import { AnchorBtn, Btn, SectionHead } from "../components/atoms";
+import { Emblem, EmblemStack, ProductEmblem, Tile } from "../components/brand";
+import { KeyCall, SpecTable } from "../components/detail";
+import { AUTHORITY, PORTFOLIO_PROMISE, PRODUCT_BOUNDARIES } from "../data/portfolio";
 import { ADOPT_STAGES } from "../data/services";
 import { PRODUCT_CAPS, PRODUCT_SOLUTIONS } from "../data/solutions";
-import { COMPARE_TO, asset } from "../lib/config";
+import { COMPARE_TO } from "../lib/config";
 import { Link, contactTo } from "../lib/router";
+import { PrinciplesStrip } from "./ProductPages";
 
-/* ==========================================================================
-   NATIVETRUST MANAGED WORKSPACE (solution page)
-   ========================================================================== */
-/* ==========================================================================
-   PRODUCT: overview and operating-model comparison
-   ========================================================================== */
 export function ProductsPage() {
   return (
     <>
-      <PageHero art="contours" crumbs={[["Solutions"]]} eyebrow="Solutions and platform" title="Automate security operations. Keep control of production change."
-        lead="PUDICA Autonomy is V Pilot's flagship security operations automation platform. It connects supported evidence to validation, authorised action and production verification. Start with a supported cloud workflow, or combine the platform with V Pilot's managed operations for a hybrid environment."
-        actions={<><Btn to="/pudica-autonomy" variant="cyan">Explore PUDICA Autonomy</Btn><Btn to={COMPARE_TO} variant="ghost">Compare Operating Models</Btn></>}>
-        <div className="glass glass--brand"><Emblem3D kind="pudica" size={170} label="PUDICA emblem" /><img src={asset("pudica-lockup.png")} alt="PUDICA" width="280" height="50" /><p className="glass__v">Validated in isolation. Approved by your authority. Verified in production.</p></div>
+      <PageHero art="soc" crumbs={[["Products"]]} eyebrow="The V Pilot portfolio" title="Four products. One accountable partner."
+        lead={<><span className="phero__headline">{PORTFOLIO_PROMISE}</span>Govern risk with 5Pilot, operate threat-informed infrastructure CyberOps with PUDICA Autonomy, run secure native workspaces with NPDI and assure applications with ProdSecApps. Buy one product, or several. Operate it yourself, or delegate defined work to V Pilot.</>}
+        actions={<><AnchorBtn href="#portfolio">Explore the products</AnchorBtn><Btn to={COMPARE_TO} variant="ghost">Compare operating models</Btn></>}>
+        <div className="glass glass--brand glass--wall"><Emblem kind="vpilot" size={64} /><p className="glass__k">We Pilot Your Security Operations</p><LogoWall /></div>
       </PageHero>
-      <section id="starting-points" className="band" aria-labelledby="sp-h"><div className="wrap">
-        <SectionHead eyebrow="Starting points" title="Three ways to begin." id="sp-h" lead="Cloud and hybrid describe where workloads run. A customer-owned test bed describes where eligible changes are validated. Neither decides who runs the operation." />
-        <ul className="bpaths">{BUY_PATHS.map((p, k) => (
-          <li key={p.key} className={`bpath bpath--${p.key} tilt reveal`} data-tilt="5" style={{ "--i": k }}>
-            <Tile icon={p.icon} /><p className="bpath__tag">{p.tag}</p><h3>{p.title}</h3><p className="bpath__copy">{p.copy}</p>
-            <p className="bpath__buy"><b>What you are buying</b>{p.buys}</p><Btn to={p.cta[1]} size="sm">{p.cta[0]}</Btn>
-          </li>))}</ul>
+      <section id="portfolio" className="band" aria-labelledby="pf-h"><div className="wrap">
+        <SectionHead eyebrow="Portfolio" title="Peers under one masterbrand. No mandatory bundle." id="pf-h" lead="Each product has its own licence or service entitlement. A common account and authorised evidence references can connect them, while tenant isolation, original record ownership and scoped permissions are preserved." />
+        <PortfolioCards />
+      </div></section>
+      <section id="principles" className="band band--cloud" aria-labelledby="pr-h"><div className="wrap">
+        <SectionHead eyebrow="Operating principles" title="Four principles every product follows." id="pr-h" />
+        <PrinciplesStrip />
+        <SpecTable title="Accountability boundaries" cols={["Party", "Primary authority"]} rows={AUTHORITY} />
+      </div></section>
+      <section id="boundaries" className="band" aria-labelledby="bd-h"><div className="wrap">
+        <SectionHead eyebrow="Product boundaries" title="Distinct roles, so nothing is sold twice." id="bd-h" lead="Governance, infrastructure operations, workspace operations and application assurance stay distinct. Where two products touch the same control, the agreement names one operator and one evidence owner." />
+        <SpecTable title="What each product is for" cols={["Product", "Buyer outcome", "Boundary"]} rows={PRODUCT_BOUNDARIES} />
       </div></section>
       <section id="capabilities" className="band band--cloud" aria-labelledby="cap-h"><div className="wrap">
-        <SectionHead eyebrow="Capabilities" title="Integrated Security Operations Management." id="cap-h" lead="Five workstreams with a shared evidence record. Each link goes to a visible section of the PUDICA page." />
-        <div className="capgroups">{PRODUCT_CAPS.map((g, k) => (
-          <article key={g.title} className="capgroup tilt reveal" data-tilt="4" style={{ "--i": k }}>
-            <h3><Icon name={g.icon} size={20} />{g.title}</h3>
+        <SectionHead eyebrow="Capabilities" title="Every service, by product." id="cap-h" lead="Open any service to see when it fits, what V Pilot delivers, who decides and what evidence you receive." />
+        <div className="capgroups capgroups--4">{PRODUCT_CAPS.map((g, k) => (
+          <article key={g.title} className={`capgroup capgroup--${g.kind} tilt reveal`} data-tilt="4" style={{ "--i": k }}>
+            <h3><ProductEmblem kind={g.kind} size={30} />{g.title}</h3>
             <ul>{g.links.map(([t, to]) => (<li key={t}><Link to={to}>{t} <Icon name="arrow" size={14} /></Link></li>))}</ul>
           </article>))}</div>
       </div></section>
       <section id="solutions" className="band" aria-labelledby="sol-h"><div className="wrap">
-        <SectionHead eyebrow="Solutions" title="Start with the problem you need to solve." id="sol-h" lead="A growing cloud estate, a hybrid production environment and a workforce handling sensitive data need different controls and different operators. Choose the outcome you need, then see the platform capabilities and services that can help you achieve it." />
+        <SectionHead eyebrow="Solutions" title="Start with the outcome you need." id="sol-h" lead="Some outcomes sit inside one product. Others combine two, such as 5Pilot policy with ProdSecApps assurance. Choose the outcome, then the products and services that achieve it." />
         <ul className="sol sol--three">{PRODUCT_SOLUTIONS.map((s, i) => (
           <li key={s.t} className="sol__card tilt reveal" data-tilt="5" style={{ "--i": i % 3 }}>
-            <Tile icon={s.icon} /><p className="sol__tag">{s.tag}</p><h3>{s.t}</h3><p>{s.d}</p>
+            {s.kinds ? <EmblemStack kinds={s.kinds} size={40} className="sol__emb" /> : <Tile icon={s.icon} />}<p className="sol__tag">{s.tag}</p><h3>{s.t}</h3><p>{s.d}</p>
             <Link className="textlink" to={s.to}>{s.cta} <Icon name="arrow" size={15} /></Link>
           </li>))}</ul>
-        <p className="inline-links reveal"><Link to={COMPARE_TO}>Not sure where to start? Compare Operating Models <Icon name="arrow" size={16} /></Link></p>
       </div></section>
-      <section id="adoption" className="band band--cloud" aria-labelledby="ad-h"><div className="wrap">
+      <section id="entry-offers" className="band band--cloud" aria-labelledby="eo-h"><div className="wrap">
+        <SectionHead eyebrow="Entry assessments" title="One assessment per product, to prove value first." id="eo-h" lead="Proof of value assesses evidence freshness, verified remediation, detection-test success, patch and compliance outcomes, application finding disposition, recovery exercises and the full cost of service against your own baseline." />
+        <EntryOffers />
+        <KeyCall label="Claim discipline" text="We do not promise fixed savings, global support coverage or unconditional automation. Measured outcomes require a customer baseline." />
+      </div></section>
+      <section id="adoption" className="band" aria-labelledby="ad-h"><div className="wrap">
         <SectionHead eyebrow="Adoption" title="Assess, launch, operationalise, scale." id="ad-h" lead="Enter at your current stage and see what you receive at the end of each one. Elapsed time alone does not move a workflow into automation." />
         <StepRail items={ADOPT_STAGES} gateLabel="Go/no-go decision" />
       </div></section>
-      <CtaBand title="See PUDICA Autonomy in your operating context." lead="Start with a demo, or compare the operating models to decide who should run the work." primary={["Request a PUDICA Demo", contactTo("PUDICA Autonomy demo")]} secondary={["Compare Operating Models", COMPARE_TO]} />
+      <CtaBand title="Choose the product that fits your first priority." lead="Tell us whether the priority is risk, infrastructure, workspaces or applications. We'll recommend one entry assessment, not a bundle." primary={["Book an Executive Briefing", contactTo("Executive briefing")]} secondary={["Compare operating models", COMPARE_TO]} />
     </>
   );
 }

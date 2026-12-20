@@ -1,21 +1,9 @@
-import { ALIASES, GRC } from "../data/services";
-import { SOLUTIONS } from "../data/solutions";
-import { Hero, Home } from "../pages/HomePage";
 
 /* ==========================================================================
-   V PILOT CYBER SOLUTIONS LLP — vpilot.org
-   Multi-page enterprise site · built-in router · no extra dependency
-
-   Canonical placement
-     Home      explains how V Pilot operates, how existing tools feed the work, and where to start
-     Solutions /products overview; Autonomy: PUDICA Autonomy (flagship platform) and Compare Operating Models
-     Services  three categories: Managed Security Operations, Specialist Solutions, GRC as a Service
-     Services  owns the catalogue and engagement options
-     Resources frameworks, sample decision record, executive summary
-     NativeTrust Endpoint is a Specialist Solution (/services/nativetrust-endpoint).
-   Retired: "IT & Infrastructure Security Operations" (old route shows a scope chooser; see ALIASES).
-   Service detail pages share one structure: Hero > When this fits > What V Pilot delivers >
-   How we work with your team > What it looks like in practice > Evidence and next step.
+   V PILOT CYBER SOLUTIONS LLP · vpilot.org
+   Masterbrand site for four independently purchasable products:
+     5Pilot Governance · PUDICA Autonomy · NativePilot Desktop Infrastructure (NPDI) · ProdSecApps
+   Multi-page enterprise site · built-in router · continuous narrative stage
    ========================================================================== */
 
 const BASE_RAW = import.meta.env.BASE_URL;
@@ -31,9 +19,12 @@ export const MAP_SRC = "https://www.google.com/maps?q=Pulsebay%2064%20Puducherry
 export const MAP_LINK = "https://www.google.com/maps/search/?api=1&query=Pulsebay%2064%20Puducherry%20605001";
 export const FORM_ENDPOINT = ""; // optional POST endpoint (e.g. Formspree). Empty = opens an email draft for the visitor to send.
 const PUDICA_URL = "https://pudica.io";
-export const PUDICA_SIGNIN = "https://pudica.io/MicrosoftIdentity/Account/SignIn";
+/* One sign-in entry point for all four SaaS products (5Pilot, PUDICA, NPDI, ProdSecApps).
+   Replace with product-specific sign-in URLs only when they are confirmed. */
+export const SAAS_SIGNIN = "https://marketplace.pudica.io/landing";
+export const PUDICA_SIGNIN = SAAS_SIGNIN; // kept for older imports
 export const SITE = "V Pilot";
-export const DEFAULT_DESC = "Automate eligible cloud security workflows with PUDICA Autonomy, delegate agreed hybrid security operations to V Pilot, or protect workforce devices with NativeTrust Endpoint.";
+export const DEFAULT_DESC = "V Pilot Cyber Solutions: four independently selectable products (5Pilot Governance, PUDICA Autonomy, NativePilot Desktop Infrastructure (NPDI) and ProdSecApps) with accountable delivery and customer-controlled decisions.";
 export const SOCIAL = [
   ["Facebook", "https://www.facebook.com/VPilotCyberSolutions"],
   ["LinkedIn", "https://www.linkedin.com/company/vpilotcyber"],
@@ -64,22 +55,44 @@ export const REDIRECTS = {
   "/operating-model/frameworks": "/resources/frameworks",
   "/operating-model/engagement": "/services#how-to-engage",
   "/solutions": "/products#solutions",
-  "/solutions/nativetrust-endpoint": "/services/nativetrust-endpoint",
-  "/products/nativetrust": "/services/nativetrust-endpoint",
-  "/products/nativetrust-endpoint": "/services/nativetrust-endpoint",
+  "/5pilot": "/5pilot-governance",
+  "/governance": "/5pilot-governance",
+  "/native-pilot": "/nativepilot",
+  "/npdi": "/nativepilot",
+  "/solutions/nativetrust": "/nativepilot",
+  "/solutions/nativetrust-endpoint": "/nativepilot",
+  "/products/nativetrust": "/nativepilot",
+  "/products/nativetrust-endpoint": "/nativepilot",
+  "/services/nativetrust-endpoint": "/nativepilot",
   "/products/5pilot-cloud": "/products/compare",
   "/products/5pilot-cloud#cloud-it-support": "/products/compare#compare-table",
-  "/products/5pilot-cloud#workforce-identity-endpoint": "/products/compare#compare-table",
-  "/products/5pilot-cloud#managed-security-ops": "/products/compare#compare-table",
-  "/products/5pilot-cloud#audit-readiness-evidence": "/products/compare#compare-table",
-  "/services/ciso-as-a-service": "/services/grc-as-a-service",
-  "/services/managed-iam-operations": "/services/managed-identity-it-operations",
-  "/services/vulnerability-configuration-management": "/services/vulnerability-compliance-remediation-management",
+  "/products/5pilot-cloud#workforce-identity-endpoint": "/nativepilot",
+  "/products/5pilot-cloud#managed-security-ops": "/pudica-autonomy",
+  "/products/5pilot-cloud#audit-readiness-evidence": "/5pilot-governance",
+  "/services/grc-as-a-service": "/5pilot-governance",
+  "/services/certification-readiness": "/services/isms-compliance-certification-readiness",
+  "/services/enterprise-risk-vendor-assurance": "/services/enterprise-risk-threat-intelligence",
+  "/services/privacy-operations-dpo-support": "/services/privacy-data-ai-governance",
+  "/services/vulnerability-compliance-remediation-management": "/services/pudica-remediate",
+  "/services/vulnerability-remediation": "/services/pudica-remediate",
+  "/services/vulnerability-configuration-management": "/services/pudica-remediate",
+  "/services/security-baselines-configuration-drift": "/services/pudica-compliance",
+  "/services/managed-detection-siem-operations": "/services/pudica-siem",
+  "/services/incident-readiness-response": "/services/pudica-respond",
+  "/services/backup-recovery-assurance": "/services/pudica-recover",
+  "/services/managed-identity-it-operations": "/services/it-support-itsm",
+  "/services/managed-iam-operations": "/services/it-support-itsm",
   "/services/digital-forensics-investigation": "/services/digital-forensics-training-investigations",
-  "/services#executive-governance": "/services#grc-as-a-service",
-  "/services#specialist-engagements": "/services#specialist-solutions",
+  "/services#executive-governance": "/services#5pilot-governance",
+  "/services#grc-as-a-service": "/services#5pilot-governance",
+  "/services#managed-security-operations": "/services#pudica-services",
+  "/services#specialist-solutions": "/services#specialist-practice",
+  "/services#specialist-engagements": "/services#specialist-practice",
   "/pudica-autonomy/architecture": "/pudica-autonomy#validation-architecture",
   "/pudica-autonomy/readiness": "/pudica-autonomy#autonomy-readiness",
   "/pudica-autonomy#workstreams": "/pudica-autonomy#capabilities",
-  "/offers/dpo-onboarding": "/services/privacy-operations-dpo-support",
+  "/offers/dpo-onboarding": "/services/privacy-data-ai-governance",
+  "/security-disclosure": "/security-policy#vulnerability-reporting",
+  "/resources/5d-security-operations": "/resources/frameworks",
+  "/resources/frameworks#prodsecops": "/resources/frameworks#five-essentials",
 };

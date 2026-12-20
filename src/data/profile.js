@@ -10,16 +10,16 @@ export const PROFILE_MISSION = [
 export const PROFILE_MARKET = [
   ["Vulnerabilities without accountable remediation", "Risk persists despite reporting", "Contextualize, validate, assign, remediate and verify."],
   ["SIEM alerts without business context", "Noise competes with material threats", "Correlate telemetry with assets, applications, exceptions and recovery."],
-  ["AppSec findings outside engineering work", "Defects age without ownership", "Route through ProdSecApps with release and evidence gates."],
-  ["Risk registers disconnected from operations", "Accepted risk does not change monitoring", "Translate acceptance into controls, detections, response and expiry."],
+  ["AppSec findings outside engineering work", "Defects age without ownership", "5Pilot sets the rules; ProdSecApps routes findings to developers and assembles release evidence."],
+  ["Risk registers disconnected from operations", "Accepted risk does not change monitoring", "5Pilot links technical signals to risk records; PUDICA turns decisions into controls, detections and expiry."],
   ["Backup success without restore proof", "Recovery assumptions remain untested", "Govern restoration, RTO/RPO, dependencies and evidence."],
   ["Audit evidence assembled manually", "High cost and weak freshness", "Produce evidence as a by-product of daily operations."],
 ];
 export const PROFILE_LAYERS = [
   ["1. Customer governance", "Business ownership, data ownership, risk appetite, budgets, material approvals", "Customer board, executives, business and risk owners."],
-  ["2. Service integration", "V Pilot governance, IT service desk, RACI, SLA, escalation, evidence", "V Pilot within contracted scope; customer and provider responsibilities are agreed."],
-  ["3. Cyber operations", "PUDICA, ProdSecOps, ProdSecApps, remediation, SIEM, IR, privacy, resilience", "V Pilot, customer teams and approved partners."],
-  ["4. Technical foundation", "GoldenVault, validation environment, identity, endpoint, cloud, applications, data, backup", "PUDICA orchestration and authorised operators."],
+  ["2. Governance", "5Pilot Governance: risk, ISMS, suppliers, privacy and AppSec policy; CISO as a Service", "Customer owners decide; V Pilot operates selected governance workflows."],
+  ["3. Operations", "PUDICA Autonomy (infrastructure), NPDI (workspaces and ITSM), ProdSecApps (applications)", "Self-service, co-managed or fully managed, per the signed RACI."],
+  ["4. Technical foundation", "SenseScan, GoldenVault, SecLab validation, identity, endpoint, cloud, applications, data, backup", "Authorised, least-privileged operators; AI has no production credentials."],
   ["5. Independent assurance", "Auditors, certification bodies, assessors and legal counsel", "Independent professionals retain conclusions and decisions."],
 ];
 export const PROFILE_LIFECYCLE = ["Sense", "Context", "Plan", "Validate", "Authorize", "Act", "Verify", "Recover", "Learn"];
@@ -42,18 +42,20 @@ export const PROFILE_MEASURES = [
   ["Remediation", "Time to validate, assign, implement, retest and close; exception age and recurrence."],
   ["Monitoring", "Telemetry coverage, detection performance, alert quality, escalation and validation."],
   ["Incident response", "Time to investigate, contain, restore and close corrective actions."],
-  ["Applications", "Required Level of Trust coverage, release gates, remediation age and runtime assurance."],
+  ["Applications", "Finding disposition, remediation age, retest results, release evidence and runtime assurance."],
   ["Risk and privacy", "Treatment closure, exception expiry, KRI trends, DPIAs and rights requests."],
   ["Resilience", "Backup success, restoration evidence, exercise completion and RTO/RPO achievement."],
   ["Compliance", "Evidence freshness, control health, audit-action closure and repeat findings."],
-  ["Autonomy", "Eligible activities automated, intervention, exception, rollback and verified outcome."],
+  ["Autonomy (PAP)", "Supported coverage and maturity: evidence freshness, validated workflows, detection coverage, recovery readiness and exception ageing. Not a savings claim."],
+  ["Workspaces", "Enrolment coverage, assigned versus enforced compliance, patch outcomes and ITSM closure."],
 ];
 export const PROFILE_STANDARDS = [
-  ["Security management", "ISO/IEC 27001, CIS Benchmarks, NIST-aligned practices where applicable."],
+  ["Security management", "ISO/IEC 27001:2022 and 27002:2022 (including Annex A 5.7 threat intelligence), ISO/IEC 31000 risk process, NIST CSF 2.0."],
   ["Business continuity", "ISO 22301, RTO/RPO, BIA, recovery exercises and corrective actions."],
   ["Privacy", "India DPDPA, GDPR and ISO/IEC 27701 where applicable."],
   ["Payment and assurance", "PCI DSS and SOC 2 readiness, with independent assessors retaining conclusions."],
   ["Microsoft security", "Microsoft Entra ID, Intune, Defender, Conditional Access, BitLocker and Windows Autopilot."],
-  ["Application assurance", "ISO/IEC 27034-informed application governance; threat modelling, SAST, DAST, SCA, API and CI/CD controls as scoped."],
+  ["Application assurance", "ISO/IEC 27034-aligned governance (5Pilot); OWASP ASVS and SAMM; threat modelling, SAST, DAST, SCA and CI/CD controls as scoped (ProdSecApps)."],
+  ["Infrastructure operations", "CIS Benchmarks, DISA STIGs, CISA KEV, MITRE ATT&CK, NIST SP 800-61 Rev. 3 and SP 800-34."],
   ["Operations", "ITSM-aligned incident, change, problem, service request, knowledge and continual improvement practices."],
 ];

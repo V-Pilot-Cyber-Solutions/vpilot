@@ -1,30 +1,16 @@
-/* PAGE: Resources (/resources)
-   Styles: styles/cards.css
-   Content: - */
-import { CtaBand } from "../components/CtaBand";
-import { Icon } from "../components/Icon";
-import { PageHero } from "../components/PageHero";
-import { SectionHead } from "../components/atoms";
-import { Tile } from "../components/brand";
-import { COMPARE_TO } from "../lib/config";
-import { Link } from "../lib/router";
-
-export function ResourcesPage() {
-  const cards = [
-    ["clipboard", "Sample change decision", "An illustrative decision record showing what stands behind a change that is still open.", "/resources/sample-change-decision"],
-    ["chart", "Executive assurance summary", "An illustrative sample of the summary leadership uses to make risk decisions.", "/resources/executive-assurance-summary"],
-    ["nodes", "ProdSecOps & ProdSecApps", "The infrastructure and application security frameworks, shown as one lifecycle loop in two disciplines.", "/resources/frameworks"],
-    ["layers", "Validation architecture", "How PUDICA Autonomy acquires, versions, validates, authorises and verifies.", "/pudica-autonomy#validation-architecture"],
-    ["eye", "Autonomy readiness", "How autonomy is earned through operational evidence.", "/pudica-autonomy#autonomy-readiness"],
-    ["users", "How we operate", "Who operates, who decides and who validates.", "/#operating-model"],
-    ["gear", "Engagement options", "Specialist, co-managed and fully managed engagement.", "/services#how-to-engage"],
-    ["cloud", "Compare Operating Models", "Customer-Operated, Remote Support, Hybrid and endpoint: who runs the work, side by side.", COMPARE_TO],
-  ];
-  return (
-    <>
-      <PageHero art="contours" crumbs={[["Resources"]]} eyebrow="Resources" title="Resources for security leaders." lead="Executive briefs, technical guides and product documentation are listed here as they are published and maintained." />
-      <section className="band" aria-labelledby="res-title"><div className="wrap"><SectionHead eyebrow="Available now" title="Start with the evidence." id="res-title" /><ul className="sol sol--three">{cards.map(([ic, t, d, to], i) => (<li key={t} className="sol__card tilt reveal" data-tilt="5" style={{ "--i": i % 3 }}><Tile icon={ic} /><h3>{t}</h3><p>{d}</p><Link className="textlink" to={to}>Open <Icon name="arrow" size={15} /></Link></li>))}</ul></div></section>
-      <CtaBand />
-    </>
-  );
+import {useMemo,useState} from "react";
+import {RESEARCH_LIBRARY,RESOURCE_CATEGORIES,RESOURCE_PRODUCTS} from "../data/researchLibrary";
+import {ARCHITECTURES,ARCH_KEYS} from "../data/architecture";
+import {ProductEmblem} from "../components/brand";
+import {Link} from "../lib/router";
+import "../styles/research.css";
+const kinds={"5Pilot Governance":"5pilot","PUDICA Autonomy":"pudica","NativePilot Desktop Infrastructure (NPDI)":"nativepilot","ProdSecApps":"prodsecapps"};
+export function ResourcesPage(){
+ const [query,setQuery]=useState("");const [kind,setKind]=useState("All");const [product,setProduct]=useState("All");
+ const filtered=useMemo(()=>RESEARCH_LIBRARY.filter(x=>(kind==="All"||x.category===kind)&&(product==="All"||x.product===product)&&`${x.title} ${x.summary} ${x.product} ${x.category}`.toLowerCase().includes(query.toLowerCase())),[query,kind,product]);
+ return <div className="rh-page"><header className="rh-hero wrap"><p className="rh-kicker">V PILOT · ARCHITECTURE & INTELLIGENCE LIBRARY</p><h1>Understand the Architecture. Govern the Decisions.</h1><p className="rh-lede">Original technical explainers, research-led guides, comparisons and learning material about governance, infrastructure CyberOps, managed native endpoints and application assurance. Explore by product, buyer need or subject.</p><div className="rh-links"><Link to="/architecture">Explore Interactive Architectures →</Link><Link to="/resources/frameworks">Explore 5D Operations →</Link></div></header>
+ <section className="rh-section wrap"><p className="rh-kicker">01 / ARCHITECTURE CENTER</p><h2>See how the work actually connects</h2><div className="rh-grid">{ARCH_KEYS.map(k=><Link key={k} className="rh-card" to={k==="portfolio"?"/architecture":`/architecture/${k}`}>{ARCHITECTURES[k].kind&&<ProductEmblem kind={ARCHITECTURES[k].kind} size={34}/>}<b>{ARCHITECTURES[k].label}</b><p>{ARCHITECTURES[k].intro}</p><span>View interactive flow →</span></Link>)}</div></section>
+ <section className="rh-section wrap"><p className="rh-kicker">02 / ORIGINAL RESEARCH & PRACTICAL GUIDES</p><h2>Find the explanation you need</h2><div className="rh-filters"><label>Search resources<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="e.g., remediation, governance, NPDI vs VDI" /></label><label>Format<select value={kind} onChange={e=>setKind(e.target.value)}>{RESOURCE_CATEGORIES.map(t=><option key={t}>{t}</option>)}</select></label><label>Product<select value={product} onChange={e=>setProduct(e.target.value)}>{RESOURCE_PRODUCTS.map(t=><option key={t}>{t}</option>)}</select></label></div><p className="rh-results" role="status">{filtered.length} educational resources found</p><div className="rh-grid rh-grid--articles">{filtered.map(x=><Link key={x.slug} className="rh-card" to={`/resources/articles/${x.slug}`}>{kinds[x.product]&&<ProductEmblem kind={kinds[x.product]} size={28}/>}<small>{x.category} · {x.product}</small><b>{x.title}</b><p>{x.summary}</p><span>Read original research →</span></Link>)}</div></section>
+ <section className="rh-section wrap"><h2>Operational examples and downloadable references</h2><div className="rh-links"><Link to="/resources/sample-change-decision">Sample change decision record</Link><Link to="/resources/executive-assurance-summary">Executive assurance summary</Link><a href="https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20" target="_blank" rel="noopener noreferrer">NIST CSF 2.0 (external) ↗</a></div><p className="rh-note">The resources are independent V Pilot editorial drafts informed by public standards and internal target architecture. They are not peer-reviewed research, empirical product benchmarks or evidence of deployed connectors.</p></section>
+ <footer className="rh-section wrap"><h2>Subscribe when the newsletter is launched</h2><p>Read the proposed first issue about accountable security outcomes. Newsletter subscription and delivery are not enabled on this site in this edition.</p><Link className="rh-cta" to="/resources/articles/architecture-intelligence-brief-issue-one">Read Architecture & Intelligence Brief, Issue 01 →</Link></footer></div>;
 }
