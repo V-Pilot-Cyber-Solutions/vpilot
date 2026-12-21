@@ -152,4 +152,4 @@ export const SUMMARY_FIELDS = [
    PUDICA AUTONOMY: one page, visible sections
    Capabilities · Validation Architecture · Autonomy Readiness · Sample Change Decision · Deployment
    ========================================================================== */
-export const PUDICA_SECTIONS = [["remediation-core", "Remediation core"], ["capabilities", "Services"], ["lifecycle", "Lifecycle"], ["cloud-operations", "Cloud"], ["hybrid-operations", "Hybrid"], ["validation-architecture", "Validation Architecture"], ["autonomy-readiness", "Autonomy Readiness"], ["sample-change-decision", "Sample Change Decision"], ["evidence-fabric", "Evidence fabric"], ["deployment", "Deployment"]];
+export const PUDICA_SECTIONS = [["ivr-map", "At a glance"], ["remediation-core", "Remediation core"], ["target-workflow", "Target workflow"], ["capabilities", "Services"], ["lifecycle", "Lifecycle"], ["cloud-operations", "Cloud"], ["hybrid-operations", "Hybrid"], ["validation-architecture", "Validation Architecture"], ["autonomy-readiness", "Autonomy Readiness"], ["sample-change-decision", "Sample Change Decision"], ["evidence-fabric", "Evidence fabric"], ["deployment", "Deployment"]];

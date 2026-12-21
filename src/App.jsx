@@ -14,7 +14,9 @@ import { NarrativeStage, SceneRail } from "./components/NarrativeStage";
 import { LEGAL_DOCS } from "./data/legal";
 import { ALIASES, bySlug } from "./data/services";
 import { SOLUTIONS } from "./data/solutions";
-import { useReducedMotion, useReveal, useTilt } from "./hooks/index";
+import { SOLUTIONS_HUB, SOLUTION_STORIES } from "./data/solutionStories";
+import { SolutionStoryPage, SolutionsHubPage } from "./pages/SolutionStoryPage";
+import { setMotionPaused, useMotionPaused, useOsReducedMotion, useReducedMotion, useReveal, useTilt } from "./hooks/index";
 import { useNarrative } from "./hooks/useNarrative";
 import { DEFAULT_DESC, SITE, SITE_URL } from "./lib/config";
 import { Router, useRouter } from "./lib/router";
@@ -72,6 +74,9 @@ export function resolve(path, reduced) {
       break;
     case "managed-security-operations": return T("Managed services", <MsoPage />, "Delegate defined work across 5Pilot, PUDICA, NPDI and ProdSecApps through co-managed or fully managed engagements with a named SPOC.");
     case "solutions": {
+      if (!b) return T("Solutions", <SolutionsHubPage />, SOLUTIONS_HUB.seoDesc, SOLUTIONS_HUB.seoTitle);
+      const st = SOLUTION_STORIES[b];
+      if (st) return T(st.name, <SolutionStoryPage key={st.slug} story={st} />, st.seoDesc, st.seoTitle, { tone: st.tone });
       const s = SOLUTIONS.find((x) => x.slug === b);
       if (s) return T(s.name, <SolutionDetail key={s.slug} item={s} />, s.lead);
       break;
@@ -118,6 +123,8 @@ function upsertHead(tag, key, attrs) {
 function Shell() {
   const { path, hash, nonce } = useRouter();
   const reduced = useReducedMotion();
+  const osReduced = useOsReducedMotion();
+  const paused = useMotionPaused();
   const rootRef = useRef(null);
   const stageRef = useRef(null);
   const lastPath = useRef(null);
@@ -155,9 +162,10 @@ function Shell() {
     return () => clearTimeout(t);
   }, [path, hash, nonce, reduced]);
   return (
-    <div ref={rootRef} className={`site narrative ${reduced ? "" : "motion-ok"}`}>
+    <div ref={rootRef} className={`site narrative ${reduced ? "motion-off" : "motion-ok"}`}>
       <NarrativeStage ref={stageRef} />
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); const m = document.getElementById("main"); if (m) m.focus(); }}>Skip to content</a>
+      {!osReduced && <button type="button" className="skip skip--motion" aria-pressed={paused} onClick={() => setMotionPaused(!paused)}>{paused ? "Resume animations" : "Pause animations"}</button>}
       <Header reduced={reduced} />
       <main id="main" tabIndex={-1} key={path} className="page" data-page-tone={route.tone || undefined}>{route.el}</main>
       <SceneRail scenes={scenes} active={active} reduced={reduced} />

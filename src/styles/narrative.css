@@ -89,8 +89,10 @@ html:has(.site.narrative) { background: var(--stage-ink); }
   transform: perspective(1700px)
     translate3d(0, calc((1 - var(--in, 1)) * 90px * var(--nd)), calc((1 - var(--in, 1)) * -160px * var(--nd) - var(--out, 0) * 120px * var(--nd)))
     rotateX(calc(((1 - var(--in, 1)) * 9deg - var(--out, 0) * 5deg) * var(--nd)));
-  opacity: calc(0.18 + var(--in, 1) * 0.82 - var(--out, 0) * 0.35);
-  will-change: transform, opacity; }
+  opacity: calc(0.18 + var(--in, 1) * 0.82 - var(--out, 0) * 0.12); }
+/* Compositor layer only near the viewport. */
+.site.narrative.motion-ok main > section[data-scene][data-near] { will-change: transform, opacity; }
+.site.narrative.motion-ok main > section[data-scene]:focus-within { opacity: 1; }
 .site.narrative.motion-ok main > section[data-scene="0"] { transform-origin: 50% 100%; }
 /* Layered depth inside each scene: the headline leads, cards follow. */
 .site.narrative.motion-ok main > section[data-scene] .section-head,
@@ -108,7 +110,7 @@ html:has(.site.narrative) { background: var(--stage-ink); }
 .nrail__count b { font-size: 15px; color: #fff; }
 .nrail ol { display: grid; gap: 4px; padding: 8px 6px; border-radius: 999px; background: rgba(3, 18, 34, 0.45); border: 1px solid rgba(116, 233, 239, 0.18); backdrop-filter: blur(8px); }
 .nrail li { display: flex; justify-content: flex-end; }
-.nrail button { appearance: none; position: relative; display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; }
+.nrail button { appearance: none; position: relative; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; }
 .nrail button i { width: 8px; height: 8px; border-radius: 50%; background: rgba(200, 230, 245, 0.45); transition: transform 0.3s var(--ease), background 0.3s, box-shadow 0.3s; }
 .nrail li.is-past button i { background: rgba(116, 233, 239, 0.7); }
 .nrail li.is-on button i { background: var(--cyan); transform: scale(1.55); box-shadow: 0 0 0 4px rgba(116, 233, 239, 0.18), 0 0 14px var(--cyan); }
@@ -161,3 +163,19 @@ html:has(.site.narrative) { background: var(--stage-ink); }
   html:has(.site.narrative) { background: #fff; }
   .site.narrative main > section[data-scene] { transform: none !important; opacity: 1 !important; filter: none !important; margin: 0 !important; box-shadow: none !important; border: 0 !important; }
 }
+
+/* ---------- Visitor-paused motion: animations finish instantly at their end state ---------- */
+.site.motion-off *, .site.motion-off *::before, .site.motion-off *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+.site.motion-off .glass, .site.motion-off .e3d *, .site.motion-off .fmark * { animation: none !important; }
+.site.motion-off .nstage__photo, .site.motion-off .nstage__stars, .site.motion-off .nstage__beam { transform: none !important; }
+.site.motion-off .nstage__grid { background-position: 0 0 !important; }
+.site.motion-off .nstage__orbits i { transform: translate(-50%, -50%) rotateX(72deg) !important; }
+.site.motion-off main > section[data-scene] { transform: none !important; opacity: 1 !important; }
+@media (pointer: coarse), (max-width: 720px) { .nstage__aurora { animation: none !important; will-change: auto; } }
+.skip--motion { left: 180px; }
+.ft__motion { appearance: none; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 1px solid #8fb0c8; background: #fff; color: var(--ink, #102b46); font: 500 13px var(--font-body); cursor: pointer; }
+.ft__motion:hover { border-color: var(--blue, #075c96); }
+.ft__motion:focus-visible { outline: 2px solid var(--blue, #075c96); outline-offset: 2px; }
+.ft__motion-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal, #007e76); }
+.ft__motion-dot.is-off { background: #6b8296; }
+@media print { .ft__motion, .skip--motion { display: none !important; } }

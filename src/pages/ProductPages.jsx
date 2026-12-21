@@ -4,6 +4,8 @@ import { ArchitectureExplorer } from "../components/ArchitectureExplorer";
    Content: data/productPages.js, data/portfolio.js, data/services.js */
 import "../styles/service-detail.css";
 import { CtaBand } from "../components/CtaBand";
+import { MobileBrief } from "../components/MobileBrief";
+import { AppSecLifecycle, FivePillars, NpdiVsVdi, NpdiWorkflow } from "../components/visuals/Visuals";
 import { Icon } from "../components/Icon";
 import { OnPageBar } from "../components/OnPageBar";
 import { PageHero } from "../components/PageHero";
@@ -15,12 +17,14 @@ import { FlowChain, KeyCall, ParaGrid, SpecTable, ThreeCols } from "../component
 import { PRINCIPLES, RISK_LOOP, productBy } from "../data/portfolio";
 import { APPS_LIFECYCLE, APPS_OWNERSHIP, APPS_PIPELINE, APPS_SECTIONS, ENGAGE_5P, FIVEPILOT_SECTIONS, FIVEPILOT_WHY, NATIVE_CHANGE, NATIVE_MODELS, NATIVE_OUTCOMES, NATIVE_SECTIONS, NATIVE_USECASES, NIST_ROWS, VDI_ROWS } from "../data/productPages";
 import { APPS_SERVICES, CISO, NATIVE_SERVICES, PILLARS } from "../data/services";
+import { ENDPOINT_BOUNDARY_COLS, ENDPOINT_BOUNDARY_LEAD, ENDPOINT_BOUNDARY_ROWS, ENDPOINT_BOUNDARY_RULES } from "../data/boundaries";
 import { COMPARE_TO } from "../lib/config";
 import { Link, contactTo } from "../lib/router";
 
 /* ---------- shared product-page parts ---------- */
-function ProductHero({ product, title, lead, actions }) {
+function ProductHero({ product, title, lead, actions, brief }) {
   return (
+    <>
     <PageHero art="soc" crumbs={[["Products", "/products"], [product.name]]} eyebrow={`${product.role} · ${product.domain}`} title={title} lead={lead} actions={actions}>
       <div className={`glass glass--brand glass--product glass--${product.key}`}>
         {product.key === "prodsecapps" ? <FrameworkMark kind="apps" size={250} labels /> : <Emblem3D kind={product.key} size={170} label={`${product.name} emblem`} />}
@@ -28,6 +32,8 @@ function ProductHero({ product, title, lead, actions }) {
         <p className="glass__v">{product.tagline}</p>
       </div>
     </PageHero>
+    {brief && <MobileBrief id={brief} full={lead} />}
+    </>
   );
 }
 function PointGrid({ items, cols = 4 }) {
@@ -61,7 +67,7 @@ export function FivePilotPage() {
   const p = productBy("5pilot");
   return (
     <>
-      <ProductHero product={p} title="Five governance disciplines. One accountable risk vision."
+      <ProductHero brief="5pilot" product={p} title="Five governance disciplines. One accountable risk vision."
         lead={<><span className="phero__headline">Understand enterprise risk and operate accountable governance.</span>{p.lead}</>}
         actions={<><AnchorBtn href="#pillars">Explore the five pillars</AnchorBtn><Btn to={contactTo("5Pilot Governance")} variant="ghost">Book a 5Pilot briefing</Btn></>} />
       <OnPageBar items={FIVEPILOT_SECTIONS} />
@@ -70,6 +76,10 @@ export function FivePilotPage() {
         <PointGrid items={FIVEPILOT_WHY} />
       </div></section>
 
+      <section id="five-pillars" className="band" aria-labelledby="five-pillars-title"><div className="wrap">
+        <SectionHead eyebrow="Five disciplines at a glance" title="Five pillars carry one accountable risk vision." id="five-pillars-title" lead="Each discipline connects requirements to evidence, owners and decisions. CISO as a Service is separate executive leadership across all five, not a sixth pillar." />
+        <FivePillars id="fivepilot-pillars" />
+      </div></section>
       <section id="pillars" className="band band--cloud" aria-labelledby="pl-title"><div className="wrap">
         <SectionHead eyebrow="The five pillars" title="Five buyer-recognisable disciplines. Commission any one." id="pl-title" lead="The five pillars are a brand taxonomy, not ISO requirements or mandatory subscriptions. Each has its own deliverables, prerequisites and decision rights." />
         <ol className="pillars">{PILLARS.map((s, k) => (
@@ -119,7 +129,7 @@ export function NativePilotPage() {
   const p = productBy("nativepilot");
   return (
     <>
-      <ProductHero product={p} title="Secure workspaces, natively managed."
+      <ProductHero brief="npdi" product={p} title="Manage the endpoint. Govern access. Operate the workspace."
         lead={<><span className="phero__headline">Govern native employee workspaces and everyday IT for cloud-first and hybrid organisations.</span>{p.lead}</>}
         actions={<><AnchorBtn href="#services">See the managed services</AnchorBtn><Btn to={contactTo("NPDI demo")} variant="ghost">Request an NPDI demo</Btn></>} />
       <OnPageBar items={NATIVE_SECTIONS} />
@@ -134,6 +144,10 @@ export function NativePilotPage() {
         <ul className="cards">{NATIVE_SERVICES.map((s, k) => (<ServiceCard key={s.slug} s={s} i={k} />))}</ul>
       </div></section>
 
+      <section id="npdi-workflow" className="band" aria-labelledby="npdi-workflow-title"><div className="wrap">
+        <SectionHead eyebrow="Endpoint and identity workflow" title="Six governed stages, from enrolment to evidence." id="npdi-workflow-title" lead="Every device follows the same path. Policy is approved before it is assigned, compliance is verified on the device, and every change leaves a service record." />
+        <NpdiWorkflow id="npdi-wf" />
+      </div></section>
       <section id="change" className="band band--navy" aria-labelledby="nc-title"><div className="wrap">
         <SectionHead eyebrow="Governed change" title="Every policy change is deliberate and auditable." id="nc-title" lead="Policy and configuration changes follow one governed path. After an approved policy is implemented, applicable target devices are bulk-synced so the change takes effect promptly, then enforced state is verified on the devices themselves." />
         <StepRail items={NATIVE_CHANGE} dark gateLabel="Customer approval" />
@@ -141,8 +155,11 @@ export function NativePilotPage() {
 
       <section id="vdi" className="band" aria-labelledby="nv-title"><div className="wrap">
         <SectionHead eyebrow="NPDI vs VDI" title="A risk-based alternative to some VDI use cases, not all of them." id="nv-title" lead="Many organisations adopt VDI to control access, software and data. Where workloads can run safely on supported native endpoints, NPDI provides workspace governance without hosted desktops. Where contractual, technical or regulatory requirements call for true isolation or remote execution, dedicated or hosted environments remain the right answer." />
+        <NpdiVsVdi id="npdi-vdi" />
         <SpecTable title="Control categories compared" cols={["Control category", "Typical VDI approach", "NPDI approach", "When isolation is still needed"]} rows={VDI_ROWS} />
         <KeyCall label="Workspace governance, not workspace isolation" text="NPDI governs how native devices are used. It does not replace isolated or remote execution where those are required, and it does not claim to replace every VDI capability." />
+      
+        <p className="inline-links reveal"><Link to="/solutions/secure-native-workspace">Read the full Secure Native Workspace solution <Icon name="arrow" size={16} /></Link><Link to="/solutions/secure-native-workspace#privacy">What we document for privacy <Icon name="arrow" size={16} /></Link></p>
       </div></section>
 
       <section id="use-cases" className="band band--cloud" aria-labelledby="nu-title"><div className="wrap">
@@ -153,6 +170,12 @@ export function NativePilotPage() {
       <section id="models" className="band" aria-labelledby="nm-title"><div className="wrap">
         <SectionHead eyebrow="Cloud-first and hybrid" title="One operating model for both." id="nm-title" lead="NPDI keeps the same governed operating model whether your organisation is fully cloud-managed or still runs on-premises identity and applications." />
         <ParaGrid items={NATIVE_MODELS} />
+      </div></section>
+
+      <section id="endpoint-boundary" className="band band--cloud" aria-labelledby="eb-title"><div className="wrap">
+        <SectionHead eyebrow="NPDI · PUDICA · zPilot Cloud" title="One owner for every employee device." id="eb-title" lead={ENDPOINT_BOUNDARY_LEAD} />
+        <SpecTable title="Who operates what on the endpoint estate" cols={ENDPOINT_BOUNDARY_COLS} rows={ENDPOINT_BOUNDARY_ROWS} />
+        <ParaGrid items={ENDPOINT_BOUNDARY_RULES} />
       </div></section>
 
       <Boundaries product={p} lead="NPDI is endpoint and workspace policy administration. It is not infrastructure SOC ownership, and it depends on supported Microsoft licensing and devices."
@@ -173,10 +196,14 @@ export function ProdSecAppsPage() {
   const p = productBy("prodsecapps");
   return (
     <>
-      <ProductHero product={p} title="Application security beyond the scanner report."
+      <ProductHero brief="prodsecapps" product={p} title="Application security beyond the scanner report."
         lead={<><span className="phero__headline">Coordinate application assurance from design through runtime.</span>{p.lead}</>}
         actions={<><AnchorBtn href="#services">See the assurance services</AnchorBtn><Btn to={contactTo("ProdSecApps")} variant="ghost">Book a ProdSecApps briefing</Btn></>} />
       <OnPageBar items={APPS_SECTIONS} />
+      <section id="assurance-loop" className="band band--cloud" aria-labelledby="assurance-loop-title"><div className="wrap">
+        <SectionHead eyebrow="Design & Build · Assure & Release · Operate & Improve" title="The application assurance loop." id="assurance-loop-title" lead="Threat modelling before code, normalised findings, developer-owned fixes, retests, release evidence and runtime review that feeds the next design. Your release authority decides; 5Pilot owns the policy." />
+        <AppSecLifecycle id="apps-loop" />
+      </div></section>
       <section id="lifecycle" className="band" aria-labelledby="al-title"><div className="wrap split">
         <SectionHead eyebrow="Iterative assurance" title="An infinity loop, because assurance never finishes at release." id="al-title" lead="The ProdSecApps identity communicates iterative assurance, not governance authority. 5Pilot owns the AppSec rules, developers own code changes and customer release owners authorise deployment." />
         <div className="reveal" style={{ "--i": 1 }}><div className="fwshow"><FrameworkMark kind="apps" size={380} labels /></div><FlowChain items={APPS_LIFECYCLE} label="ProdSecApps lifecycle" /></div>

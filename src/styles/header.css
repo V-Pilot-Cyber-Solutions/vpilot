@@ -39,7 +39,7 @@
 .menu-link.is-current::after,
 .menu-link.is-open::after,
 .menu-link:hover::after { transform: scaleX(1); }
-.menu-caret { appearance: none; background: none; border: 0; cursor: pointer; display: grid; place-items: center; width: 22px; height: 32px; color: var(--muted); border-radius: 6px; }
+.menu-caret { appearance: none; background: none; border: 0; cursor: pointer; display: grid; place-items: center; width: 24px; height: 32px; color: var(--muted); border-radius: 6px; }
 .menu-caret svg { transition: transform 0.25s var(--ease); }
 .menu-caret.is-open svg { transform: rotate(180deg); }
 .primary__actions { display: flex; align-items: center; gap: 10px; }

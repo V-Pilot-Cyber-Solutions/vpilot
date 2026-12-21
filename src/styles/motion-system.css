@@ -1,0 +1,35 @@
+/* ==========================================================================
+   V PILOT MOTION SYSTEM
+   1. Background stays; content moves.  2. Motion explains (evidence flows, a
+   gold gate where a human decides, a trace that fills as a process advances).
+   3. Every moving cue has a static twin (label, dash pattern, visible ring).
+   4. Cheap: transform/opacity, background-position on hairlines; no blur.
+   5. Visitor control: prefers-reduced-motion and the Pause switch (.motion-off).
+   Tokens below; patterns .mo-depth.reveal · .mo-rail · .mo-pulse
+   ========================================================================== */
+:root {
+  --mo-ease-out: cubic-bezier(0.22, 0.8, 0.24, 1); --mo-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --mo-dur-micro: 160ms; --mo-dur-base: 320ms; --mo-dur-scene: 900ms; --mo-dur-flow: 0.7s; --mo-dur-gate: 3.2s;
+  --mo-stagger: 90ms; --mo-depth: 70px; --mo-tilt: 6deg; --mo-gate: #f6bd60; --mo-focus: #ffd78b;
+}
+.bpf summary:focus-visible, .mbrief summary:focus-visible, .slegend summary:focus-visible, .sfam__go:focus-visible, .sfam h3 a:focus-visible, .sx__related a:focus-visible, .srcs a:focus-visible { outline: 3px solid var(--mo-focus); outline-offset: 3px; border-radius: 6px; }
+.mo-rail { position: relative; }
+.mo-rail::before, .mo-rail::after { content: ""; position: absolute; left: 23px; top: 24px; bottom: 24px; width: 2px; pointer-events: none; }
+.mo-rail::before { background: repeating-linear-gradient(to bottom, rgba(95, 224, 207, 0.5) 0 6px, transparent 6px 14px); }
+.mo-rail::after { background: linear-gradient(to bottom, var(--cyan), var(--mo-gate)); transform-origin: top; transform: scaleY(1); opacity: 0.8; }
+.mo-pulse { position: relative; }
+.mo-pulse::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--mo-gate); opacity: 0.55; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ok .mo-depth.reveal:not([data-in]) { opacity: 0; translate: 0 0; transform: perspective(1200px) translate3d(0, 36px, calc(var(--mo-depth) * -1)) rotateX(var(--mo-tilt)); }
+  .motion-ok .mo-depth.reveal { transition: opacity var(--mo-dur-scene) var(--mo-ease-out) calc(var(--i, 0) * var(--mo-stagger)), transform var(--mo-dur-scene) var(--mo-ease-out) calc(var(--i, 0) * var(--mo-stagger)), border-color var(--mo-dur-base), background var(--mo-dur-base); }
+  .motion-ok .mo-rail::before { animation: mo-flow-v var(--mo-dur-flow) linear infinite; }
+  .motion-ok .mo-rail.reveal:not([data-in])::after { transform: scaleY(0); }
+  .motion-ok .mo-rail.reveal::after { transition: transform 1.8s var(--mo-ease-io); }
+  .motion-ok .mo-pulse::after { animation: mo-ring var(--mo-dur-gate) ease-out infinite; }
+}
+@keyframes mo-flow-v { from { background-position-y: 0; } to { background-position-y: 14px; } }
+@keyframes mo-ring { 0% { opacity: 0.8; transform: scale(0.9); } 70%, 100% { opacity: 0; transform: scale(1.45); } }
+.motion-off .mo-depth.reveal, .motion-off .mo-depth.reveal:not([data-in]) { opacity: 1; transform: none; translate: none; }
+.motion-off .mo-rail::before, .motion-off .mo-pulse::after { animation: none; }
+.motion-off .mo-pulse::after { opacity: 0.55; transform: none; }
+@media print { .mo-depth.reveal, .mo-depth.reveal:not([data-in]) { opacity: 1 !important; transform: none !important; translate: none !important; } }

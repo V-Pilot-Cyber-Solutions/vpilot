@@ -1,7 +1,7 @@
 {
   "name": "vpilot-site",
   "private": true,
-  "version": "14.2.0",
+  "version": "15.3.0",
   "type": "module",
   "description": "V Pilot Cyber Solutions LLP - multi-page enterprise site (vpilot.org)",
   "scripts": {

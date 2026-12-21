@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Icon } from "./Icon";
+import { setMotionPaused, useMotionPaused, useOsReducedMotion } from "../hooks/index";
 import { BrandLogo, Emblem, ProductEmblem, kindOfName } from "./brand";
 import { SaasAccess } from "./FiveD";
 import { FOOTER_GROUPS, LEGAL_LINKS } from "../data/navigation";
@@ -52,7 +53,15 @@ export function Footer({ reduced }) {
         </div>
       </section>
       <section className="ft__saas" aria-label="Product sign-in"><div className="wrap"><SaasAccess compact /></div></section>
-      <section className="ft__legal"><div className="wrap ft__legal-in"><p><Emblem kind="vpilot" size={18} className="ft__mini" />© {year} V Pilot Cyber Solutions LLP. All rights reserved.</p><nav aria-label="Legal and trust links">{LEGAL_LINKS.map(([l, to]) => (<Link key={to} to={to}>{l}</Link>))}</nav></div></section>
+      <section className="ft__legal"><div className="wrap ft__legal-in"><p><Emblem kind="vpilot" size={18} className="ft__mini" />© {year} V Pilot Cyber Solutions LLP. All rights reserved.</p><nav aria-label="Legal and trust links">{LEGAL_LINKS.map(([l, to]) => (<Link key={to} to={to}>{l}</Link>))}</nav><MotionToggle /></div></section>
     </footer>
   );
+}
+
+/* Visible, persistent animation control (WCAG 2.2.2). Hidden when the OS already requests reduced motion. */
+function MotionToggle() {
+  const paused = useMotionPaused();
+  const os = useOsReducedMotion();
+  if (os) return null;
+  return (<button type="button" className="ft__motion" aria-pressed={paused} onClick={() => setMotionPaused(!paused)}><span aria-hidden="true" className={`ft__motion-dot ${paused ? "is-off" : ""}`} />{paused ? "Animations paused" : "Pause animations"}</button>);
 }
