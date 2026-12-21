@@ -37,7 +37,7 @@ export function useNarrative(rootRef, stageRef, enabled, routeKey) {
       els.forEach((el, k) => {
         el.setAttribute("data-scene", String(k));
         if (!el.hasAttribute("data-tone")) el.setAttribute("data-tone", pageTone && k % 3 !== 2 ? pageTone : TONES[k % TONES.length]);
-        if (!enabled) { el.style.removeProperty("--in"); el.style.removeProperty("--out"); }
+        if (!enabled) { el.style.removeProperty("--in"); el.style.removeProperty("--out"); el.removeAttribute("data-near"); }
       });
       setScenes(els.map((el, k) => ({ id: el.id || "", label: labelOf(el, k), tone: el.getAttribute("data-tone") })));
     };
@@ -50,7 +50,9 @@ export function useNarrative(rootRef, stageRef, enabled, routeKey) {
         const r = el.getBoundingClientRect();
         if (r.top <= focus) cur = k;
         if (!enabled) return;
-        if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) return;
+        const near = !(r.bottom < -vh * 0.5 || r.top > vh * 1.5);
+        if (near !== el.hasAttribute("data-near")) el.toggleAttribute("data-near", near);
+        if (!near) return;
         const pin = clamp((vh - r.top) / (vh * 0.62));
         const pout = clamp((vh * 0.28 - r.bottom) / (vh * 0.42));
         const pi = pin.toFixed(3);

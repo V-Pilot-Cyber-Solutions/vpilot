@@ -144,3 +144,8 @@
   .rc-lines { display: none; }
   .rc-node.is-on, .rc-node:focus-visible { transform: none; }
 }
+/* Architecture Center: blueprints sit directly on the dark stage, so headings use light ink (axe contrast fix). */
+.rh-page .bp { color: #e8f2fa; }
+.rh-page .bp-kicker { color: var(--cyan); }
+.rh-page .bp-head h2 { color: #fff; }
+.rh-page .bp-lede, .rh-page .bp-note { color: #c4d6e4; }

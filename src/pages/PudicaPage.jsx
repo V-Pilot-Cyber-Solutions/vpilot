@@ -1,4 +1,6 @@
 import { PudicaBlueprint, RemediationCore } from "../components/Blueprints";
+import { MobileBrief } from "../components/MobileBrief";
+import { PudicaWorkflow, RemediationMap } from "../components/visuals/Visuals";
 import { ArchitectureExplorer } from "../components/ArchitectureExplorer";
 /* PAGE: PUDICA Autonomy (/pudica-autonomy)
    Styles: styles/pudica.css, styles/platform.css
@@ -18,23 +20,33 @@ import { COMPARE_TO, asset } from "../lib/config";
 import { Link, contactTo } from "../lib/router";
 
 export function PudicaPage() {
+  const pudicaLead = (<><span className="phero__headline">Compliance-state impact · Infrastructure configuration · Application layer.</span>PUDICA Autonomy is V Pilot's infrastructure CyberOps platform, built around one core service: Integrated Vulnerability Remediation. It closes vulnerabilities across the compliance state of your configuration, infrastructure and perimeter configuration, and the application layer, in one governed workflow. Compliance Management, Integrated SIEM Monitoring, Autonomous Incident Response and NextGen Resilience Management extend that core. Buy any single service, or connect several through one tenant-scoped evidence record.</>);
   return (
     <>
       <PageHero art="mountains" crumbs={[["Products", "/products"], ["PUDICA Autonomy"]]} eyebrow="Threat-informed infrastructure CyberOps · pudica.io" title="Integrated vulnerability remediation. From finding to verified closure."
-        lead={<><span className="phero__headline">Compliance-state impact · Infrastructure configuration · Application layer.</span>PUDICA Autonomy is V Pilot's infrastructure CyberOps platform, built around one core service: Integrated Vulnerability Remediation. It closes vulnerabilities across the compliance state of your configuration, infrastructure and perimeter configuration, and the application layer, in one governed workflow. Compliance Management, Integrated SIEM Monitoring, Autonomous Incident Response and NextGen Resilience Management extend that core. Buy any single service, or connect several through one tenant-scoped evidence record.</>}
+        lead={pudicaLead}
         actions={<><Btn to={contactTo("PUDICA Autonomy demo")} variant="cyan">Request a PUDICA Demo</Btn><Btn to={COMPARE_TO} variant="ghost">Compare Operating Models</Btn></>}>
         <div className="glass glass--brand glass--product glass--pudica"><Emblem3D kind="pudica" size={180} label="PUDICA emblem" /><img src={asset("pudica-lockup.png")} alt="PUDICA" width="300" height="54" /><p className="glass__v">Validated in isolation. Approved by your authority. Verified in production.</p></div>
       </PageHero>
+      <MobileBrief id="pudica" full={pudicaLead} />
       <OnPageBar items={PUDICA_SECTIONS} />
+      <section id="ivr-map" className="band" aria-labelledby="ivr-map-title"><div className="wrap">
+        <SectionHead eyebrow="Integrated Vulnerability Remediation at a glance" title="Three treatment domains. One core. Four services that extend it." id="ivr-map-title" lead="Compliance-state impact, infrastructure and perimeter, and application treatment coordination all feed the same remediation core. Every change passes isolated validation, your approval and independent verification." />
+        <RemediationMap id="pudica-ivr" />
+      </div></section>
       <RemediationCore />
       <PudicaBlueprint />
+      <section id="target-workflow" className="band band--cloud" aria-labelledby="target-workflow-title"><div className="wrap">
+        <SectionHead eyebrow="Target workflow" title="Eight stages. AI never holds production credentials." id="target-workflow-title" lead="Evidence and validation happen before any decision. Production execution is separate, non-AI and verified independently. The cycle feeds what was learned back into prevention." />
+        <PudicaWorkflow id="pudica-wf" />
+      </div></section>
 
       <section id="capabilities" className="band" aria-labelledby="cap-title"><div className="wrap">
         <SectionHead eyebrow="One core, four extending services" title="Remediation at the core. Four services that feed, protect and prove it." id="cap-title" lead="Integrated Vulnerability Remediation is the core service. Compliance Management supplies the configuration state it is measured against. Integrated SIEM Monitoring watches open and deferred exposures. Autonomous Incident Response is the urgent remediation path when exploitation is suspected. NextGen Resilience Management proves every remediated service can be rolled back and restored. Each service can be bought on its own; together they share one tenant-scoped evidence record." />
         <WorkstreamExplorer />
         <div className="evstrip reveal"><Emblem kind="pudica" size={52} className="evstrip__emb" /><div><h3>Unified service ticket and evidence fabric</h3><p>Each case references the tenant, business service, asset, source finding or threat, priority, owner, SLA, linked service records and an immutable audit trail. Shared evidence is not a sixth service, and no service requires another to be useful.</p></div></div>
         <p className="note reveal"><b>Selected services only.</b> The proposal lists the selected services and their prerequisites. Not every service is included in every subscription.</p>
-        <p className="note reveal"><b>Employee devices belong to NPDI.</b> PUDICA covers infrastructure controls. Intune administration, Conditional Access and workspace policy are operated by <Link to="/nativepilot">NPDI</Link>, a separate product. Business-level risk acceptance belongs to <Link to="/5pilot-governance">5Pilot Governance</Link>.</p>
+        <p className="note reveal"><b>Employee devices belong to NPDI.</b> PUDICA's endpoint capability analyses, classifies and validates endpoint exposures inside Integrated Vulnerability Remediation. Approved fixes for employee devices are applied through the governed change path of <Link to="/nativepilot#endpoint-boundary">NPDI</Link>, or handed to your own device team if you do not use NPDI. Intune administration, Conditional Access and workspace policy are operated by NPDI, a separate product. zPilot Cloud is an NPDI delivery model, not part of PUDICA. To see how detection, response and recovery are rehearsed around the remediation core, read <Link to="/solutions/simulated-cyberops">Simulated CyberOps</Link>. Business-level risk acceptance belongs to <Link to="/5pilot-governance">5Pilot Governance</Link>.</p>
         <p className="note reveal"><b>What the taxonomy is.</b> The six-layer taxonomy, including OSE Kernel, describes the configuration benchmark foundation, not application security. Application owners retain engineering, testing and release authority.</p>
         <p className="note reveal"><b>Governance rule.</b> PUDICA executes only within approved authority. AI may assist analysis and isolated validation but has no production credentials or independent approval path. Novel incidents, irreversible actions, material business decisions and formal risk acceptance remain human-accountable.</p>
         <p className="note reveal"><b>Why PUDICA.</b> The Mimosa pudica plant responds to disturbance with reversible leaf movement. The name illustrates responsive, proportionate protection and restoration; it is a metaphor, not a performance claim.</p>

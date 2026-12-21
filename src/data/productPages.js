@@ -27,7 +27,7 @@ export const ENGAGE_5P = [
 ];
 
 /* ---------------- NPDI ---------------- */
-export const NATIVE_SECTIONS = [["outcomes", "Outcomes"], ["services", "Services"], ["change", "Governed change"], ["vdi", "NPDI vs VDI"], ["use-cases", "Use cases"], ["models", "Cloud-first and hybrid"], ["start", "Start"]];
+export const NATIVE_SECTIONS = [["outcomes", "Outcomes"], ["services", "Services"], ["change", "Governed change"], ["vdi", "NPDI vs VDI"], ["use-cases", "Use cases"], ["models", "Cloud-first and hybrid"], ["npdi-workflow", "Workflow"], ["endpoint-boundary", "Endpoint boundary"], ["start", "Start"]];
 export const NATIVE_OUTCOMES = [
   { icon: "laptop", t: "Enrolled and compliant devices", d: "Supported devices enrolled through approved Intune mechanisms, with assigned and enforced state shown separately." },
   { icon: "key", t: "Governed access", d: "Conditional Access, MFA and time-bound privilege, tested with pilot accounts before enforcement." },
@@ -58,7 +58,7 @@ export const NATIVE_USECASES = [
 ];
 export const NATIVE_MODELS = [
   ["Cloud-first", "Devices, identity and applications are managed from Microsoft cloud services. NPDI operates enrolment, compliance, access, software and support from one governed operating model."],
-  ["Hybrid", "Some identity, applications or infrastructure remain on-premises. The same operating model applies to supported endpoints; infrastructure security moves to PUDICA, and workloads needing true isolation may stay on hosted environments."],
+  ["Hybrid", "Some identity, applications or infrastructure remain on-premises. The same operating model applies to supported endpoints; infrastructure security, including servers, network and perimeter, sits with PUDICA, and workloads needing true isolation may stay on hosted environments."],
 ];
 
 /* ---------------- ProdSecApps ---------------- */

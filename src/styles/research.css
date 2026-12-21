@@ -52,3 +52,7 @@
 
 .rh-article-aside ul{padding-left:1.4rem;columns:2;gap:1.5rem}.rh-article-aside li{padding:.3rem 0;break-inside:avoid}.rh-article-aside a{color:#81dce7;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.rh-article-aside ul{columns:1}}
+
+.rh-hero { background: linear-gradient(180deg, rgba(3, 15, 28, 0.62), rgba(3, 15, 28, 0.2) 70%, transparent); border-radius: 0 0 24px 24px; }
+.rh-kicker { color: #a6eef7; }
+.rh-cta, .ax__link { color: #dffcff !important; background: #0b2d4a !important; }

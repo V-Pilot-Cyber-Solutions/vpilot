@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 /* ==========================================================================
    HOOKS
@@ -15,7 +15,25 @@ export function useMedia(query, initial = false) {
   }, [query]);
   return match;
 }
-export const useReducedMotion = () => useMedia("(prefers-reduced-motion: reduce)", false);
+/* Site-level motion preference (WCAG 2.2.2 Pause, Stop, Hide): reduced motion is ON when the OS asks for it OR the visitor pauses animation. */
+const MOTION_KEY = "vp-motion";
+const motionSubs = new Set();
+function readPaused() { try { return window.localStorage.getItem(MOTION_KEY) === "off"; } catch { return false; } }
+let motionPaused = typeof window !== "undefined" ? readPaused() : false;
+export function setMotionPaused(v) {
+  motionPaused = !!v;
+  try { window.localStorage.setItem(MOTION_KEY, v ? "off" : "on"); } catch { /* storage unavailable */ }
+  motionSubs.forEach((f) => f());
+}
+export function useMotionPaused() {
+  return useSyncExternalStore((f) => { motionSubs.add(f); return () => motionSubs.delete(f); }, () => motionPaused, () => false);
+}
+export const useOsReducedMotion = () => useMedia("(prefers-reduced-motion: reduce)", false);
+export function useReducedMotion() {
+  const os = useOsReducedMotion();
+  const paused = useMotionPaused();
+  return os || paused;
+}
 /* Scroll reveal: the revealed state is a data-in attribute (not a class), so React re-renders can never wipe it. */
 export function useReveal(rootRef, enabled, routeKey) {
   useEffect(() => {

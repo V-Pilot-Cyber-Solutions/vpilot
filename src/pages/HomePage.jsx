@@ -1,4 +1,9 @@
 import { PortfolioBlueprint } from "../components/Blueprints";
+import { MobileBrief } from "../components/MobileBrief";
+import { SolutionFamilies } from "../components/SolutionParts";
+import { ResponsibilityMap } from "../components/visuals/Visuals";
+import { EmblemStack as VzEmblemStack } from "../components/brand";
+import { SOLUTION_FAMILIES } from "../data/solutionStories";
 import { ArchitectureExplorer } from "../components/ArchitectureExplorer";
 /* PAGE: Home (/)
    Styles: styles/home.css
@@ -64,6 +69,30 @@ function Portfolio() {
         <PortfolioCards paths={BUY_PATHS} />
         <p className="note reveal"><b>No mandatory bundle.</b> Shared records preserve tenant isolation, original record ownership and scoped permissions. Product narratives describe the approved target portfolio; individual capabilities are confirmed as available, pilot or planned during scoping.</p>
         <p className="inline-links reveal"><Link to="/products">See the full portfolio <Icon name="arrow" size={16} /></Link><Link to={COMPARE_TO}>Compare operating models <Icon name="arrow" size={16} /></Link></p>
+      </div>
+    </section>
+  );
+}
+/* HOME · Four independent operating responsibilities (native visual).
+   Clicking a column scrolls to that product's existing card in #portfolio and spotlights it. */
+function ResponsibilitiesHome() {
+  return (
+    <section id="responsibilities" className="band" aria-labelledby="resp-title">
+      <div className="wrap">
+        <SectionHead eyebrow="How the portfolio fits together" title="Four independent operating responsibilities. One authority: yours." id="resp-title" lead="Each product operates a different part of your estate and keeps its own source of truth. Evidence can be shared by authorised reference, never as execution authority. Select a responsibility to read what it covers." />
+        <ResponsibilityMap id="home-resp" target="#portfolio" renderEmblem={(k) => <VzEmblemStack kinds={[k]} size={30} />} LinkComponent={Link} />
+      </div>
+    </section>
+  );
+}
+/* HOME · Solutions designed around the operating problem */
+function SolutionsHome() {
+  return (
+    <section id="solutions" className="band band--cloud" aria-labelledby="sol-home-title">
+      <div className="wrap sx">
+        <SectionHead eyebrow="Solutions" title="Start with the problem. We will show you the product." id="sol-home-title" lead="A managed workspace needs a different operating architecture from a hybrid production environment. An application finding needs a different owner from a firewall issue. A board risk decision needs different evidence from an incident response. These are customer problem categories, not extra products." />
+        <SolutionFamilies items={SOLUTION_FAMILIES} compact />
+        <p className="inline-links reveal"><Link to="/solutions">Browse all solutions <Icon name="arrow" size={16} /></Link><Link to="/solutions/secure-native-workspace#npdi-vs-vdi">NPDI vs VDI decision guide <Icon name="arrow" size={16} /></Link><Link to="/solutions/simulated-cyberops">Simulated CyberOps <Icon name="arrow" size={16} /></Link></p>
       </div>
     </section>
   );
@@ -180,8 +209,8 @@ function ServicesOverview() {
   );
 }
 export function Home({ reduced }) {
-  return (<><Hero reduced={reduced} /><Portfolio />
-      <PortfolioBlueprint id="portfolio-blueprint" /><section className="band" aria-label="Four-product reference architecture"><div className="wrap"><ArchitectureExplorer compact architecture="portfolio" /></div></section><ArchitectureHome /><CisoGap /><ResponsibilitySection /><RiskLoopHome /><ToolsHome /><AutonomyReadinessHome /><ServicesOverview /><CtaBand title="Bring us one operation you need to make more reliable." lead="Tell us whether the priority is risk, infrastructure, workspaces or applications, which system matters most and what your team wants to retain. We'll identify one sensible first step." secondary={["Explore the four products", "/products"]} /></>);
+  return (<><Hero reduced={reduced} /><MobileBrief id="home" full="V Pilot connects organisational risk governance with accountable technical operations across four independently selectable products. Our specialists run the responsibilities you delegate and show what was resolved, what remains exposed and who needs to act. Your leadership keeps policy approval, material production authorisation, formal risk acceptance and release decisions." /><ResponsibilitiesHome /><Portfolio />
+      <PortfolioBlueprint id="portfolio-blueprint" /><section className="band" aria-label="Four-product reference architecture"><div className="wrap"><ArchitectureExplorer compact architecture="portfolio" /></div></section><ArchitectureHome /><SolutionsHome /><CisoGap /><ResponsibilitySection /><RiskLoopHome /><ToolsHome /><AutonomyReadinessHome /><ServicesOverview /><CtaBand title="Bring us one operation you need to make more reliable." lead="Tell us whether the priority is risk, infrastructure, workspaces or applications, which system matters most and what your team wants to retain. We'll identify one sensible first step." secondary={["Explore the four products", "/products"]} /></>);
 }
 /* HOME · The operating gap: six steps, one worked example */
 function FindingFlow() {
